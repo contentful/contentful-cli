@@ -36,11 +36,12 @@ This project uses the [Angular JS Commit Message Conventions](https://docs.googl
 
 ## Unit tests
 
-*Note: at the time of writing, the unit tests depend on the environment variables the integration tests use (see next heading below). Therefore please ensure they're set before executing the tests.*
-
-Simply run:
+Unit tests need no Contentful credentials. Simply run:
 
 ```sh
+# runs unit tests with coverage; fails below 80% lines (see jest.config.js)
+npm test
+
 # runs Node.js unit tests without coverage.
 npm run test:unit
 

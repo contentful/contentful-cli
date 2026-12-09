@@ -50,14 +50,15 @@ version CI uses.
 | Integration tests | `npm run test:integration` |
 | E2E tests (needs a built binary) | `npm run test:e2e` |
 
-`nyc` enforces 80% line coverage (`package.json` → `nyc.check-coverage`), so
-`npm test` fails if your change drops coverage below that.
+Jest's `coverageThreshold` in `jest.config.js` enforces 80% line coverage,
+measured with the v8 provider over `lib/**`, so `npm test` fails if your change
+drops coverage below that.
 
 ## Tests need credentials — know which ones you can run
 
 - **Unit tests** (`test/unit/**`) are the only tier you can rely on without
-  Contentful credentials, and even there `CONTRIBUTING.md` notes some currently
-  read the integration env vars.
+  Contentful credentials; `.jest/setup.js` skips the live-space setup when
+  `CONTENTFUL_INTEGRATION_TEST_CMA_TOKEN` is unset.
 - **Integration tests** (`test/integration/**`) run against the `talkback`
   proxy in `test/proxy.js`, replaying the HTTP tapes in `recordings/`. Recording
   new tapes requires `CONTENTFUL_INTEGRATION_TEST_CMA_TOKEN` and
