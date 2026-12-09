@@ -159,3 +159,38 @@ describe('activeTokensWithoutExpiryCheck', () => {
     expect(res.pass).toBe(false)
   })
 })
+
+describe('activeTokensWithLongExpiryCheck response shapes', () => {
+  const overYear = new Date(
+    Date.now() + 400 * 24 * 60 * 60 * 1000
+  ).toISOString()
+  const offending = { revokedAt: null, sys: { expiresAt: overYear } }
+
+  function ctxWith(rawGet: jest.Mock): SecurityContext {
+    return {
+      client: { raw: { get: rawGet } } as any,
+      organizationId: 'org1',
+      userId: 'user1',
+      role: 'owner'
+    }
+  }
+
+  test('passes on an empty response without items', async () => {
+    const rawGet = jest.fn().mockResolvedValue({})
+    const res = await activeTokensWithoutExpiryCheck.run(ctxWith(rawGet))
+    expect(rawGet).toHaveBeenCalledTimes(1)
+    expect(res).toEqual({ pass: true, data: { offendingCount: 0 } })
+  })
+
+  test('pages through a response without total until a short page', async () => {
+    const rawGet = jest
+      .fn()
+      .mockResolvedValueOnce({ items: [offending, offending], limit: 2 })
+      .mockResolvedValueOnce({ items: [offending], limit: 2 })
+    const res = await activeTokensWithoutExpiryCheck.run(ctxWith(rawGet))
+    expect(rawGet).toHaveBeenCalledTimes(2)
+    expect(rawGet.mock.calls[0][0]).toBe('/organizations/org1/access_tokens')
+    expect(rawGet.mock.calls[1][1].params.skip).toBe(2)
+    expect(res).toEqual({ pass: false, data: { offendingCount: 3 } })
+  })
+})

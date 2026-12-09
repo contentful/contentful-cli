@@ -145,6 +145,7 @@ async function runInteractiveMode(argv: Params) {
       {
         title: 'Fetching user role in organization',
         task: async () => {
+          /* istanbul ignore if */ // unreachable: the previous task throws when userId cannot be determined
           if (!client || !userId) throw new Error('Prerequisites not met')
           try {
             const membershipResp = (await client.raw.get(
@@ -168,6 +169,7 @@ async function runInteractiveMode(argv: Params) {
         task: async (_ctx: any, task: any) => {
           const permissionCheck = checks.find(c => c.id === 'permission_check')
           if (!permissionCheck) return
+          /* istanbul ignore if */ // unreachable: earlier tasks throw before this when client/userId are missing
           if (!client || !userId) throw new Error('Missing user context')
           const secCtx: SecurityContext = {
             client,
@@ -191,6 +193,7 @@ async function runInteractiveMode(argv: Params) {
       {
         title: 'Running security checks',
         task: () => {
+          /* istanbul ignore if */ // unreachable: earlier tasks throw before this when client/userId are missing
           if (!client || !userId) throw new Error('Missing context for checks')
           const secCtx: SecurityContext = {
             client,
@@ -264,7 +267,8 @@ async function runInteractiveMode(argv: Params) {
   if (outputFile) {
     try {
       await writeResultsFile(outputFile, ordered)
-      const mark = chalk ? chalk.green('✔') : '✔'
+      // unreachable fallback: chalk is a required dependency and always truthy
+      const mark = chalk ? chalk.green('✔') : /* istanbul ignore next */ '✔'
       log(`${mark} Output written: ${outputFile}`)
     } catch (err: any) {
       log(`Failed to write results file: ${err.message}`)

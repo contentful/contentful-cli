@@ -243,3 +243,223 @@ test('active_tokens_with_long_expiry fails with offending long-expiry tokens pre
   expect(json.active_tokens_with_long_expiry.data.offendingCount).toBe(2)
   expect(exitStub).not.toHaveBeenCalled()
 })
+
+describe('sec-check edge cases', () => {
+  const { log } = require('../../../../lib/utils/log')
+  let writeFileSpy
+  let mkdirSpy
+
+  beforeEach(() => {
+    writeFileSpy = jest
+      .spyOn(fs.promises, 'writeFile')
+      .mockResolvedValue(undefined)
+    mkdirSpy = jest.spyOn(fs.promises, 'mkdir').mockResolvedValue(undefined)
+  })
+
+  afterEach(() => {
+    writeFileSpy.mockRestore()
+    mkdirSpy.mockRestore()
+  })
+
+  function rawClient(me, memberships) {
+    const rawGet = jest.fn().mockImplementation(p => {
+      if (p === '/users/me') return me()
+      if (p.endsWith('/organization_memberships')) return memberships()
+      return Promise.resolve({})
+    })
+    createPlainClient.mockResolvedValue({ raw: { get: rawGet } })
+    return rawGet
+  }
+
+  test('falls back to "org" in the default file name when organization id is empty', async () => {
+    mockClient('ownerF', 'owner')
+    await securityCheck({
+      context: { managementToken: 'token' },
+      'organization-id': '',
+      'output-file': null
+    })
+    expect(writeFileSpy).toHaveBeenCalledTimes(1)
+    expect(writeFileSpy.mock.calls[0][0]).toMatch(
+      /^data[\\/].+-org-sec-check\.json$/
+    )
+  })
+
+  test('logs when the results file cannot be written', async () => {
+    mockClient('ownerG', 'owner')
+    writeFileSpy.mockRejectedValue(new Error('disk full'))
+    await securityCheck({
+      context: { managementToken: 'token' },
+      'organization-id': ORG_ID,
+      'output-file': 'out.json'
+    })
+    expect(log).toHaveBeenCalledWith('Failed to write results file: disk full')
+  })
+
+  test('exits when the client could not be created', async () => {
+    createPlainClient.mockResolvedValue(null)
+    await securityCheck({
+      context: { managementToken: 'token' },
+      'organization-id': ORG_ID
+    })
+    expect(exitStub).toHaveBeenCalledWith(1)
+  })
+
+  test('reads unwrapped user and falls back to the first membership', async () => {
+    const rawGet = rawClient(
+      () => Promise.resolve({ sys: { id: 'me' } }),
+      () =>
+        Promise.resolve({
+          items: [{ role: 'owner', user: { sys: { id: 'someone-else' } } }]
+        })
+    )
+    await securityCheck({
+      context: { managementToken: 'token' },
+      'organization-id': ORG_ID,
+      'output-file': 'unwrapped.json'
+    })
+    expect(rawGet).toHaveBeenCalledWith(
+      `/organizations/${ORG_ID}/organization_memberships`,
+      { params: { query: 'me' } }
+    )
+    const json = JSON.parse(writeFileSpy.mock.calls[0][1])
+    expect(json.permission_check.pass).toBe(true)
+    expect(exitStub).not.toHaveBeenCalled()
+  })
+
+  test('exits when the user has no membership', async () => {
+    rawClient(
+      () => Promise.resolve({ id: 'me' }),
+      () => Promise.resolve({})
+    )
+    await securityCheck({
+      context: { managementToken: 'token' },
+      'organization-id': ORG_ID
+    })
+    expect(exitStub).toHaveBeenCalledWith(1)
+  })
+
+  test('exits when memberships cannot be fetched', async () => {
+    rawClient(
+      () => Promise.resolve({ data: { sys: { id: 'me' } } }),
+      () => Promise.reject(new Error('network'))
+    )
+    await securityCheck({
+      context: { managementToken: 'token' },
+      'organization-id': ORG_ID,
+      'output-file': 'no-role.json'
+    })
+    const json = JSON.parse(writeFileSpy.mock.calls[0][1])
+    expect(json.permission_check.pass).toBe(false)
+    expect(exitStub).toHaveBeenCalledWith(1)
+  })
+
+  function loadWithChecks(checks) {
+    let loaded
+    jest.isolateModules(() => {
+      jest.doMock(
+        '../../../../lib/cmds/organization_cmds/security_checks',
+        () => ({ checks })
+      )
+      loaded = {
+        securityCheck:
+          require('../../../../lib/cmds/organization_cmds/sec-check')
+            .securityCheck,
+        createPlainClient: require('../../../../lib/utils/contentful-clients')
+          .createPlainClient,
+        log: require('../../../../lib/utils/log').log
+      }
+    })
+    return loaded
+  }
+
+  function okClient() {
+    return {
+      raw: {
+        get: jest.fn().mockImplementation(p =>
+          p === '/users/me'
+            ? Promise.resolve({ data: { sys: { id: 'me' } } })
+            : Promise.resolve({
+                data: {
+                  items: [{ role: 'owner', user: { sys: { id: 'me' } } }]
+                }
+              })
+        )
+      }
+    }
+  }
+
+  test('exits when no permission check is registered', async () => {
+    const loaded = loadWithChecks([])
+    loaded.createPlainClient.mockResolvedValue(okClient())
+    await loaded.securityCheck({
+      context: { managementToken: 'token' },
+      'organization-id': ORG_ID
+    })
+    expect(exitStub).toHaveBeenCalledWith(1)
+  })
+
+  test('records object results, errors and missing data for each check', async () => {
+    const longDescription = 'A very long description '.repeat(5)
+    const loaded = loadWithChecks([
+      {
+        id: 'permission_check',
+        description: 'permission',
+        run: async () => ({ pass: true, data: { checked: true } })
+      },
+      {
+        id: 'sso_exempt_users',
+        description: 'exempt',
+        run: async () => true
+      },
+      {
+        id: 'sso_exempt_users_with_mfa_disabled',
+        description: 'mfa',
+        run: async () => ({ pass: false })
+      },
+      {
+        id: 'broken',
+        description: longDescription,
+        run: async () => {
+          throw new Error('boom')
+        }
+      }
+    ])
+    loaded.createPlainClient.mockResolvedValue(okClient())
+    await loaded.securityCheck({
+      context: { managementToken: 'token' },
+      'organization-id': ORG_ID,
+      'output-file': 'mocked-checks.json'
+    })
+
+    const json = JSON.parse(writeFileSpy.mock.calls[0][1])
+    expect(json).toEqual({
+      permission_check: {
+        description: 'permission',
+        pass: true,
+        data: { checked: true }
+      },
+      sso_exempt_users: { description: 'exempt', pass: true },
+      sso_exempt_users_with_mfa_disabled: { description: 'mfa', pass: false },
+      broken: { description: longDescription, pass: false, reason: 'error' }
+    })
+    const table = loaded.log.mock.calls.at(-1)[0]
+    expect(table).toContain('{"checked":true}')
+    expect(table).toContain('{"exemptCount":0}')
+    expect(table).toContain('{"mfaDisabledCount":0}')
+    expect(table).toContain('{"error":true}')
+    expect(table).toContain('…')
+    expect(exitStub).not.toHaveBeenCalled()
+  })
+
+  test('does not write a results file for a non-string, non-flag output option', async () => {
+    const rawGet = mockClient('ownerH', 'owner')
+    await securityCheck({
+      context: { managementToken: 'token' },
+      'organization-id': ORG_ID,
+      'output-file': 42
+    })
+    expect(rawGet).toHaveBeenCalled()
+    expect(mkdirSpy).not.toHaveBeenCalled()
+    expect(writeFileSpy).not.toHaveBeenCalled()
+  })
+})
