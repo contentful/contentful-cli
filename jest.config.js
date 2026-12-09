@@ -11,6 +11,12 @@ module.exports = {
   setupFilesAfterEnv: ['<rootDir>/.jest/setup.js'],
   // Use this to set env variables for local development
   setupFiles: ['<rootDir>/.jest/env.js'],
+  // Coverage is switched on by `npm test` (--coverage), not here, so the
+  // integration, prepush and watch runs that share this config skip it.
+  coverageProvider: 'v8',
+  collectCoverageFrom: ['lib/**/*.{js,ts}', '!lib/**/*.d.ts'],
+  coverageReporters: ['lcov', 'text'],
+  coverageThreshold: { global: { lines: 80 } },
   reporters: [
     'default',
     [
