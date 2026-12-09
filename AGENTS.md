@@ -51,8 +51,8 @@ version CI uses.
 | E2E tests (needs a built binary) | `npm run test:e2e` |
 
 Jest's `coverageThreshold` in `jest.config.js` enforces 80% line coverage,
-measured with the v8 provider over `lib/**`, so `npm test` fails if your change
-drops coverage below that.
+measured with Jest's default babel (istanbul) provider over `lib/**`, so
+`npm test` fails if your change drops coverage below that.
 
 ## Tests need credentials — know which ones you can run
 
