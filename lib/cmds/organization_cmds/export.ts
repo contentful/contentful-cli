@@ -1,4 +1,4 @@
-import Listr from 'listr'
+import { Listr } from 'listr2'
 import { noop } from 'lodash'
 import path from 'path'
 import type { Argv } from 'yargs'
@@ -95,8 +95,8 @@ async function organizationExport({
     [
       {
         title: 'Exporting Organization',
-        task: async ctx => {
-          return new Listr([
+        task: async (ctx, task) => {
+          return task.newListr([
             {
               title: 'Exporting Concepts',
               task: async () => {
