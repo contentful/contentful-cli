@@ -71,7 +71,6 @@
     "jszip": "^3.7.1",
     "lint-staged": "^17.0.0",
     "nixt": "^0.5.1",
-    "nyc": "^18.0.0",
     "rimraf": "^3.0.2",
     "semantic-release": "^25.0.2",
     "stream-buffers": "^3.0.2",
@@ -133,16 +132,6 @@
     "version.js",
     "README.md"
   ],
-  "nyc": {
-    "check-coverage": true,
-    "lines": 80,
-    "reporter": [
-      "lcov",
-      "text"
-    ],
-    "sourceMap": false,
-    "instrument": false
-  },
   "config": {
     "commitizen": {
       "path": "./node_modules/cz-conventional-changelog"
