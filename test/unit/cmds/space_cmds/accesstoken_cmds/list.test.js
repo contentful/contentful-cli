@@ -69,4 +69,17 @@ describe('space accesstoken list', () => {
       JSON.stringify(accessTokenData, null, 2)
     )
   })
+
+  it('prints tokens sorted by name', async () => {
+    getAcccessTokensStub.mockResolvedValue({
+      items: [
+        { name: 'Zeta', description: 'z', accessToken: 'zetaToken' },
+        { name: 'Alpha', description: 'a', accessToken: 'alphaToken' }
+      ]
+    })
+    await accessTokenList({ context: { activeSpaceId: 'someSpaceID' } })
+    const output = log.mock.calls[0][0]
+    expect(output.indexOf('Alpha')).toBeGreaterThan(-1)
+    expect(output.indexOf('Alpha')).toBeLessThan(output.indexOf('Zeta'))
+  })
 })

@@ -8,6 +8,9 @@ const {
 
 jest.mock('../../../../../lib/context')
 jest.mock('../../../../../lib/utils/contentful-clients')
+jest.mock('../../../../../lib/utils/log')
+
+const { success } = require('../../../../../lib/utils/log')
 
 const mockedAccessTokenData = {
   name: 'access token name',
@@ -32,6 +35,7 @@ afterEach(() => {
   createApiKeyStub.mockClear()
   getApiKeysStub.mockClear()
   createManagementClient.mockClear()
+  success.mockClear()
 })
 
 test('create new access token', async () => {
@@ -107,7 +111,41 @@ test('create access token - throws error when sth goes wrong', async () => {
         activeSpaceId: 'some-space-id'
       }
     })
-  ).rejects.toThrowError(errorMessage)
+  ).rejects.toThrow(errorMessage)
   expect(createManagementClient).toHaveBeenCalledTimes(1)
   expect(createApiKeyStub).not.toHaveBeenCalled()
+})
+
+test('create new access token silently', async () => {
+  getApiKeysStub.mockResolvedValue({ items: [] })
+  const result = await accessTokenCreate({
+    ...mockedAccessTokenData,
+    silent: true,
+    context: { activeSpaceId: 'some-space-id' }
+  })
+  expect(result).toEqual(mockedAccessTokenData)
+  expect(createApiKeyStub).toHaveBeenCalledTimes(1)
+  expect(success).not.toHaveBeenCalled()
+})
+
+test('return existing access token silently', async () => {
+  getApiKeysStub.mockResolvedValue({ items: [mockedAccessTokenData] })
+  const result = await accessTokenCreate({
+    ...mockedAccessTokenData,
+    silent: true,
+    context: { activeSpaceId: 'some-space-id' }
+  })
+  expect(result).toEqual(mockedAccessTokenData)
+  expect(createApiKeyStub).not.toHaveBeenCalled()
+  expect(success).not.toHaveBeenCalled()
+})
+
+test('logs success when not silent', async () => {
+  getApiKeysStub.mockResolvedValue({ items: [mockedAccessTokenData] })
+  await accessTokenCreate({
+    ...mockedAccessTokenData,
+    context: { activeSpaceId: 'some-space-id' }
+  })
+  expect(success).toHaveBeenCalledTimes(1)
+  expect(success.mock.calls[0][0]).toContain('already existing access token')
 })
