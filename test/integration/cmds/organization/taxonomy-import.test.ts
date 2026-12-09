@@ -18,34 +18,38 @@ type Result = {
 const cmd = 'organization import'
 
 let cmaClient: PlainClientAPI
+
+const deleteFixtures = async () => {
+  const scheme = await cmaClient.conceptScheme
+    .get({ organizationId, conceptSchemeId: 'scheme0' })
+    .catch(() => undefined)
+  if (scheme) {
+    await cmaClient.conceptScheme
+      .delete({
+        organizationId,
+        conceptSchemeId: 'scheme0',
+        version: scheme.sys.version
+      })
+      .catch(() => undefined)
+  }
+  for (const conceptId of ['concept1', 'concept2', 'concept0']) {
+    const concept = await cmaClient.concept
+      .get({ organizationId, conceptId })
+      .catch(() => undefined)
+    if (concept) {
+      await cmaClient.concept
+        .delete({ organizationId, conceptId, version: concept.sys.version })
+        .catch(() => undefined)
+    }
+  }
+}
+
 describe('organization import', () => {
   beforeAll(async () => {
     cmaClient = createClient({ accessToken }, { type: 'plain' })
+    await deleteFixtures()
   })
-  afterAll(async () => {
-    await Promise.allSettled([
-      cmaClient.conceptScheme.delete({
-        organizationId,
-        conceptSchemeId: 'scheme0',
-        version: 2
-      }),
-      cmaClient.concept.delete({
-        organizationId,
-        conceptId: 'concept2',
-        version: 1
-      }),
-      cmaClient.concept.delete({
-        organizationId,
-        conceptId: 'concept1',
-        version: 2
-      }),
-      cmaClient.concept.delete({
-        organizationId,
-        conceptId: 'concept0',
-        version: 3
-      })
-    ])
-  })
+  afterAll(deleteFixtures)
 
   test('should print help message', done => {
     app()
