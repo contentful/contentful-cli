@@ -207,3 +207,40 @@ test('assertContext pass if context not needed', async () => {
   })
   expect(handleAsyncError).not.toHaveBeenCalled()
 })
+
+describe('assertContext with the real lib/config', () => {
+  const config = require('../../../lib/config')
+  const realConfig = jest.requireActual('../../../lib/config')
+  const mockedConfig = { ...config }
+
+  beforeEach(() => {
+    Object.assign(config, realConfig)
+  })
+
+  afterEach(() => {
+    Object.assign(config, mockedConfig)
+  })
+
+  test('init needs neither a token nor a space', async () => {
+    expect(realConfig.noAuthNeeded).toContain('init')
+    expect(realConfig.noSpaceIdNeeded).toContain('init')
+
+    await assertContext({
+      cmd: 'init',
+      context: { managementToken: null, spaceId: null }
+    })
+    expect(handleAsyncError).not.toHaveBeenCalled()
+  })
+
+  test('space use needs a token but no space', async () => {
+    expect(realConfig.noAuthNeeded).not.toContain('space use')
+    expect(realConfig.noSpaceIdNeeded).toContain('space use')
+
+    await assertContext({
+      cmd: 'space use',
+      context: { managementToken: 'token', spaceId: null }
+    })
+    expect(handleAsyncError).toHaveBeenCalledWith(assertLoggedIn)
+    expect(handleAsyncError).not.toHaveBeenCalledWith(assertSpaceIdProvided)
+  })
+})
