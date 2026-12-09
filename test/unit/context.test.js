@@ -141,3 +141,41 @@ test('loadProxyFromEnv', async () => {
     isHttps: true
   })
 })
+
+test('CONTENTFUL_CONFIG_FILE overrides the config path', async () => {
+  process.env.CONTENTFUL_CONFIG_FILE = '/custom/rc.json'
+  const { getConfigPath } = require('../../lib/context')
+  await expect(getConfigPath()).resolves.toBe('/custom/rc.json')
+  delete process.env.CONTENTFUL_CONFIG_FILE
+})
+
+test('rethrows config read errors other than ENOENT', async () => {
+  jest.mock('find-up')
+  jest.mock('fs/promises')
+  const { readFile } = require('fs/promises')
+  const eacces = new Error('permission denied')
+  eacces.code = 'EACCES'
+  readFile.mockRejectedValue(eacces)
+  const { getContext } = require('../../lib/context')
+  await expect(getContext()).rejects.toThrow('permission denied')
+})
+
+test('stores insecure only when it is set', async () => {
+  jest.mock('find-up')
+  jest.mock('fs/promises')
+  const { readFile, writeFile } = require('fs/promises')
+  readFile.mockRejectedValue(enoent)
+  const {
+    getContext,
+    setContext,
+    storeRuntimeConfig
+  } = require('../../lib/context')
+  await getContext()
+
+  setContext({ managementToken: 'mocked', insecure: true })
+  await storeRuntimeConfig()
+  expect(JSON.parse(writeFile.mock.calls[0][1])).toEqual({
+    managementToken: 'mocked',
+    insecure: true
+  })
+})
