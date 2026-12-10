@@ -24,3 +24,21 @@ test('numbered emojis osx', () => {
     expect((numbers.match(/ /g) || []).length).toBe(0)
   }
 })
+
+describe('generateNumberEmoji per platform', () => {
+  const platform = process.platform
+  const setPlatform = value =>
+    Object.defineProperty(process, 'platform', { value })
+  afterEach(() => setPlatform(platform))
+
+  test('uses emoji digits on macOS', () => {
+    setPlatform('darwin')
+    const emojic = require('emojic')
+    expect(generateNumberEmoji(10)).toBe(`${emojic.one} ${emojic.zero} `)
+  })
+
+  test('uses plain digits elsewhere', () => {
+    setPlatform('linux')
+    expect(generateNumberEmoji(10)).toBe('10')
+  })
+})
