@@ -92,4 +92,8 @@ describe('A print changeset messages function', () => {
 
 `)
   })
+
+  it('returns an empty string when there are no changes', () => {
+    expect(printChangesetMessages(ContentModel, [])).toEqual('')
+  })
 })
