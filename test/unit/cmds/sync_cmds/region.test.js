@@ -142,4 +142,28 @@ describe('migrateRegion', () => {
       '--source-org-id and --target-org-id are required when --include-taxonomies is set'
     )
   })
+
+  test('creates the export dir only when it does not exist', async () => {
+    const argv = {
+      source: 'eu',
+      target: 'na',
+      sourceSpaceId: 'sourceSpaceId',
+      targetSpaceId: 'targetSpaceId',
+      sourceToken: 'sourceToken',
+      targetToken: 'targetToken',
+      environmentId: 'master'
+    }
+
+    await migrateRegion(argv)
+    expect(fs.mkdirSync).toHaveBeenCalledWith(
+      expect.stringContaining('tmp-export'),
+      { recursive: true }
+    )
+
+    fs.mkdirSync.mockClear()
+    fs.existsSync.mockReturnValue(true)
+    await migrateRegion(argv)
+    expect(fs.mkdirSync).not.toHaveBeenCalled()
+    expect(runContentfulExport).toHaveBeenCalledTimes(2)
+  })
 })
