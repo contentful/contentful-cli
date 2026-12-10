@@ -57,3 +57,16 @@ test('list environment aliases', async () => {
     environmentAliasData.environment.sys.id
   )
 })
+
+test('lists environment aliases sorted by id', async () => {
+  getEnvironmentAliasesStub.mockResolvedValueOnce({
+    items: [
+      { sys: { id: 'zeta' }, environment: { sys: { id: 'zetaEnv' } } },
+      { sys: { id: 'alpha' }, environment: { sys: { id: 'alphaEnv' } } }
+    ]
+  })
+  await environmentAliasList({ context: { activeSpaceId: 'someSpaceID' } })
+  const output = log.mock.calls[0][0]
+  expect(output.indexOf('alphaEnv')).toBeGreaterThan(-1)
+  expect(output.indexOf('alphaEnv')).toBeLessThan(output.indexOf('zetaEnv'))
+})
