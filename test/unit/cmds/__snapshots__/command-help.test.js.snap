@@ -1,0 +1,1142 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`config.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "config",
+  "commandDirs": Array [
+    "config_cmds",
+  ],
+  "output": "contentful config
+
+Manage and list your configs
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]",
+}
+`;
+
+exports[`config_cmds/add.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "add",
+  "commandDirs": Array [],
+  "output": "Usage: contentful config add [options]
+
+Options:
+  --help                         Show help                                                 [boolean]
+  --version                      Show version number                                       [boolean]
+  --management-token, --mt       Contentful management API token                            [string]
+  --active-space-id, --as        active space id                                            [string]
+  --active-environment-id, --ae  active environment id                                      [string]
+  --host, --ho                   management host                                            [string]
+  --proxy, -p                    Proxy configuration in HTTP auth format: host:port or
+                                 user:password@host:port                                    [string]
+  --raw-proxy, --rp              Pass proxy config as raw config instead of creating a httpsAgent
+                                                                                           [boolean]
+  --config                       set all the config options at once",
+}
+`;
+
+exports[`config_cmds/list.js help 1`] = `
+Object {
+  "aliases": Array [
+    "ls",
+  ],
+  "command": "list",
+  "commandDirs": Array [],
+  "output": "Usage: contentful config list
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]",
+}
+`;
+
+exports[`config_cmds/remove.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "remove",
+  "commandDirs": Array [],
+  "output": "Usage: contentful config remove [options]
+
+Options:
+  --help                         Show help                                                 [boolean]
+  --version                      Show version number                                       [boolean]
+  --management-token, --mt       Remove the API management token from the config
+                                                                          [boolean] [default: false]
+  --active-space-id, --as        Remove the active space id from the config
+                                                                          [boolean] [default: false]
+  --active-environment-id, --ae  Remove the active environment id from the config
+  --host, --ho                   Remove the management host from the config
+  --proxy, -p                    Remove the proxy from the config         [boolean] [default: false]
+  --raw-proxy, --rp              Pass proxy config as raw config instead of creating a httpsAgent
+                                                                                           [boolean]
+  --all                          Remove all the things from the config    [boolean] [default: false]",
+}
+`;
+
+exports[`content-type.js help 1`] = `
+Object {
+  "aliases": Array [
+    "ct",
+  ],
+  "command": "content-type",
+  "commandDirs": Array [
+    "content-type_cmds",
+  ],
+  "output": "contentful content-type
+
+Manage and list your space content types
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]",
+}
+`;
+
+exports[`content-type_cmds/get.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "get",
+  "commandDirs": Array [],
+  "output": "contentful get
+
+Show a content type
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --id                      Content Type id                                      [string] [required]
+  --space-id, -s            Space id                                                        [string]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --environment-id, -e      Environment id                                                  [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`content-type_cmds/list.js help 1`] = `
+Object {
+  "aliases": Array [
+    "ls",
+  ],
+  "command": "list",
+  "commandDirs": Array [],
+  "output": "contentful list
+
+List your content types
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --space-id, -s            Space id                                                        [string]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --environment-id, -e      Environment ID you want to interact with. Defaults to the current active
+                            environment.                                                    [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`extension.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "extension",
+  "commandDirs": Array [
+    "extension_cmds",
+  ],
+  "output": "contentful extension
+
+Manage and list your extensions
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]",
+}
+`;
+
+exports[`extension_cmds/create.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "create",
+  "commandDirs": Array [],
+  "output": "contentful create
+
+Create an extension
+
+Options:
+  --help                     Show help                                                     [boolean]
+  --version                  Show version number                                           [boolean]
+  --id                       Extension id                                                   [string]
+  --name                     Extension name                                                 [string]
+  --management-token, --mt   Contentful management API token                                [string]
+  --space-id                 Space id                                                       [string]
+  --environment-id           Environment id                                                 [string]
+  --field-types              Field types                                                     [array]
+  --descriptor               Path to an extension descriptor file                           [string]
+  --src                      URL to extension bundle                                        [string]
+  --srcdoc                   Path to extension bundle                                       [string]
+  --sidebar                  Render the extension in the sidebar                           [boolean]
+  --installation-parameters  JSON string of installation parameter key-value pairs          [string]
+  --header, -H               Pass an additional HTTP Header                                 [string]
+
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`extension_cmds/delete.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "delete",
+  "commandDirs": Array [],
+  "output": "contentful delete
+
+Delete an extension
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Current version of the extension for optimistic locking         [number]
+  --id                      Extension id                                         [string] [required]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --space-id                Space id                                                        [string]
+  --environment-id          Environment id                                                  [string]
+  --force                   Force operation without explicit version                       [boolean]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`extension_cmds/get.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "get",
+  "commandDirs": Array [],
+  "output": "contentful get
+
+Show an extension
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --id                      Extension id                                         [string] [required]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --space-id                Space id                                                        [string]
+  --environment-id          Environment id                                                  [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`extension_cmds/list.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "list",
+  "commandDirs": Array [],
+  "output": "contentful list
+
+List all extensions
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --space-id                Space id                                                        [string]
+  --environment-id          Environment id                                                  [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`extension_cmds/update.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "update",
+  "commandDirs": Array [],
+  "output": "contentful update
+
+Update an extension
+
+Options:
+  --help                     Show help                                                     [boolean]
+  --version                  Current version of the extension for optimistic locking        [number]
+  --id                       Extension id                                                   [string]
+  --name                     Extension name                                                 [string]
+  --management-token, --mt   Contentful management API token                                [string]
+  --space-id                 Space id                                                       [string]
+  --environment-id           Environment id                                                 [string]
+  --field-types              Field types                                                     [array]
+  --descriptor               Path to an extension descriptor file                           [string]
+  --src                      URL to extension bundle                                        [string]
+  --srcdoc                   Path to extension bundle                                       [string]
+  --sidebar                  Render the extension in the sidebar                           [boolean]
+  --force                    Force operation without explicit version                      [boolean]
+  --installation-parameters  JSON string of installation parameter key-value pairs          [string]
+  --header, -H               Pass an additional HTTP Header                                 [string]
+
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`feedback.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "feedback",
+  "commandDirs": Array [],
+  "output": "Usage: contentful feedback
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]
+
+We'd love to hear from you! Check out our five question developer experience survey at:
+https://87dc93gvoy0.typeform.com/to/d1RgWfZX",
+}
+`;
+
+exports[`init.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "init",
+  "commandDirs": Array [],
+  "output": "Start a new project or see how to interact with an existing one!
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]
+
+Your Contentful Guide: https://contentful.com/developers",
+}
+`;
+
+exports[`login.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "login",
+  "commandDirs": Array [],
+  "output": "Usage: contentful login
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --management-token, --mt  Contentful management API token                                 [string]
+
+See more at:
+https://github.com/contentful/contentful-cli/tree/master/docs/login
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`logout.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "logout",
+  "commandDirs": Array [],
+  "output": "contentful logout
+
+Logout from Contentful
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]",
+}
+`;
+
+exports[`merge.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "merge",
+  "commandDirs": Array [
+    "merge_cmds",
+  ],
+  "output": "
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]",
+}
+`;
+
+exports[`merge_cmds/export.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "export",
+  "commandDirs": Array [],
+  "output": "Usage: contentful merge export
+
+Options:
+  --help                         Show help                                                 [boolean]
+  --version                      Show version number                                       [boolean]
+  --source-environment-id, --se  Source environment id                           [string] [required]
+  --target-environment-id, --te  Target environment id                           [string] [required]
+  --yes, -y                      Confirm Merge app installation without prompt
+  --output-file, -o              Output file. It defaults to ./migrations/<timestamp>-<space-id>-<so
+                                 urce-environment-id>-<target-environment-id>.js            [string]",
+}
+`;
+
+exports[`merge_cmds/show.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "show",
+  "commandDirs": Array [],
+  "output": "Usage: contentful merge show
+
+Options:
+  --help                         Show help                                                 [boolean]
+  --version                      Show version number                                       [boolean]
+  --source-environment-id, --se  Source environment id                           [string] [required]
+  --target-environment-id, --te  Target environment id                           [string] [required]
+  --yes, -y                      Confirm Merge app installation without prompt",
+}
+`;
+
+exports[`organization.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "organization",
+  "commandDirs": Array [
+    "organization_cmds",
+  ],
+  "output": "
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]",
+}
+`;
+
+exports[`organization_cmds/export.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "export",
+  "commandDirs": Array [],
+  "output": "Usage: contentful organization export
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --organization-id, --oid  ID of Organization with source data                  [string] [required]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+  --output-file, -o         Output file. It defaults to ./data/<timestamp>-<organization-id>.json
+                                                                                            [string]
+  --save-file               Save the export as a json file                 [boolean] [default: true]
+  --silent, -S              Suppress any log output                       [boolean] [default: false]
+
+See more at:
+https://github.com/contentful/contentful-cli/tree/master/docs/organization/export
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`organization_cmds/import.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "import",
+  "commandDirs": Array [],
+  "output": "Usage: contentful organization import --content-file <path/to/content-file.json>
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --organization-id, --oid  ID of Organization with source data                  [string] [required]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+  --content-file, -f        Content file with entities that need to be imported  [string] [required]
+  --silent, -s              Suppress any log output                       [boolean] [default: false]
+  --error-log-file          Full path to the error log file                                 [string]",
+}
+`;
+
+exports[`organization_cmds/list.js help 1`] = `
+Object {
+  "aliases": Array [
+    "ls",
+  ],
+  "command": "list",
+  "commandDirs": Array [],
+  "output": "Usage: contentful organization list
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+See more at:
+https://github.com/contentful/contentful-cli/tree/master/docs/organization/list
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`organization_cmds/sec-check.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "sec-check",
+  "commandDirs": Array [],
+  "output": "Usage: contentful organization sec-check --organization-id <organization_id>
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --organization-id, --oid  Contentful organization ID                           [string] [required]
+  --management-token, --mt  Contentful management API token (overrides stored context token)[string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+  --output-file, -o         Write JSON results to a file. If used without a filename, a default file
+                            ./data/<timestamp>-<org-id>-sec-check.json is created.          [string]",
+}
+`;
+
+exports[`organization_cmds/taxonomy-export.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "taxonomy-export",
+  "commandDirs": Array [],
+  "output": "Usage: contentful taxonomy export
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --organization-id, --oid  ID of Organization with source data                  [string] [required]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+  --output-file, -o         Output file. It defaults to ./data/<timestamp>-<organization-id>.json
+                                                                                            [string]
+  --save-file               Save the export as a json file                 [boolean] [default: true]
+  --silent, -S              Suppress any log output                       [boolean] [default: false]
+  --format, -F              format of the export file
+                                                 [string] [choices: \\"json\\", \\"csv\\"] [default: \\"json\\"]
+
+See more at:
+https://github.com/contentful/contentful-cli/tree/master/docs/organization/export
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`organization_cmds/taxonomy-transform.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "taxonomy-transform",
+  "commandDirs": Array [],
+  "output": "Usage: contentful organization taxonomy-transform
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --organization-id, --oid  ID of Organization with source data                  [string] [required]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+  --output-file, -o         Output file. It defaults to
+                            ./data/<timestamp>-<organization-id>-transformed.json           [string]
+  --transform-script, -t    Script used to transform the taxonomy data           [string] [required]
+  --save-file               Save the transformed taxonomies as a json file [boolean] [default: true]
+  --silent, -s              Suppress any log output                       [boolean] [default: false]",
+}
+`;
+
+exports[`space.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "space",
+  "commandDirs": Array [
+    "space_cmds",
+  ],
+  "output": "
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]",
+}
+`;
+
+exports[`space_cmds/accesstoken.js help 1`] = `
+Object {
+  "aliases": Array [
+    "at",
+  ],
+  "command": "accesstoken",
+  "commandDirs": Array [
+    "accesstoken_cmds",
+  ],
+  "output": "contentful accesstoken
+
+Manage and list your delivery access tokens
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]",
+}
+`;
+
+exports[`space_cmds/accesstoken_cmds/create.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "create",
+  "commandDirs": Array [],
+  "output": "Usage: contentful accesstoken create --name 'Your token name' --description 'Your token description'
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --name, -n                Name of the Token to create                                   [required]
+  --description, --desc     Description giving more detailed information about the usage of the
+                            Token
+  --environment, -e         Environment the access token will have access to. Defaults to \\"master\\"
+                            if omitted
+  --management-token, --mt  Contentful management API token                                 [string]
+  --space-id, -s            Space id                                                        [string]
+  --silent                  Suppress command output                                 [default: false]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`space_cmds/accesstoken_cmds/list.js help 1`] = `
+Object {
+  "aliases": Array [
+    "ls",
+  ],
+  "command": "list",
+  "commandDirs": Array [],
+  "output": "Usage: contentful space accesstoken list
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --space-id, -s            Space id                                                        [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+  --silent                  Returns the list in raw JSON format instead of a formatted table
+                                                                                    [default: false]
+
+See more at:
+https://github.com/contentful/contentful-cli/tree/master/docs/space/accesstoken/list
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`space_cmds/alias.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "environment-alias",
+  "commandDirs": Array [
+    "alias_cmds",
+  ],
+  "output": "
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]",
+}
+`;
+
+exports[`space_cmds/alias_cmds/create.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "create",
+  "commandDirs": Array [],
+  "output": "Usage: contentful space alias create --alias-id staging --target-environment-id dev-test
+
+Options:
+  --help                       Show help                                                   [boolean]
+  --version                    Show version number                                         [boolean]
+  --alias-id, -a               ID of the alias to create                                  [required]
+  --target-environment-id, -e  ID of the target environment                      [string] [required]
+  --space-id, -s               ID of the space that the alias belongs to                    [string]
+  --management-token, --mt     Contentful management API token                              [string]
+  --header, -H                 Pass an additional HTTP Header                               [string]",
+}
+`;
+
+exports[`space_cmds/alias_cmds/list.js help 1`] = `
+Object {
+  "aliases": Array [
+    "ls",
+  ],
+  "command": "list",
+  "commandDirs": Array [],
+  "output": "Usage: contentful space alias list
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --space-id, -s            ID of the space the alias will belong to                        [string]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]",
+}
+`;
+
+exports[`space_cmds/alias_cmds/update.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "update",
+  "commandDirs": Array [],
+  "output": "Usage: contentful space alias update --alias-id master --target-environment-id staging
+
+Options:
+  --help                       Show help                                                   [boolean]
+  --version                    Show version number                                         [boolean]
+  --alias-id, -a               ID of the alias to update                                  [required]
+  --target-environment-id, -e  ID of the target environment                                 [string]
+  --space-id, -s               ID of the space that the alias belongs to                    [string]
+  --management-token, --mt     Contentful management API token                              [string]
+  --header, -H                 Pass an additional HTTP Header                               [string]",
+}
+`;
+
+exports[`space_cmds/create.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "create",
+  "commandDirs": Array [],
+  "output": "Usage: contentful space create --name 'Your Space Name'
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --name, -n                Name of the space to create                                   [required]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --organization-id, --org  Organization owning the new space
+  --yes, -y                 Confirm space creation without prompt, be aware this may result in extra
+                            monthly charges depend on your subscription
+  --default-locale, -l      The default locale of the new space                             [string]
+  --use, -u                 Use the created space as default space when the --space-id is skipped.
+                                                                                           [boolean]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`space_cmds/delete.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "delete",
+  "commandDirs": Array [],
+  "output": "Usage: contentful space delete
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --space-id, -s            ID of the space to delete                                     [required]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --yes                     Skip the confirmation question
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`space_cmds/environment.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "environment",
+  "commandDirs": Array [
+    "environment_cmds",
+  ],
+  "output": "
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]",
+}
+`;
+
+exports[`space_cmds/environment_cmds/create.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "create",
+  "commandDirs": Array [],
+  "output": "Usage: contentful space environment create --name 'Your Environment Name'
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --environment-id, -e      Id of the environment to create                               [required]
+  --name, -n                Name of the environment to create                             [required]
+  --source, --src           ID of the source environment to create the new environment from [string]
+  --space-id, -s            ID of the space that the environment will belong to             [string]
+  --await-processing, -w    Wait until the environment is processed and ready
+                                                                          [boolean] [default: false]
+  --processing-timeout, -t  Await processing times out after specified number of minutes (only is
+                            applied if await-processing is set)                [number] [default: 5]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+See more at:
+https://github.com/contentful/contentful-cli/tree/master/docs/space/environment/create
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`space_cmds/environment_cmds/delete.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "delete",
+  "commandDirs": Array [],
+  "output": "Usage: contentful space environment delete --environment-id 'staging'
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --environment-id, -e      Id of the environment to delete                               [required]
+  --space-id, -s            ID of the space that holds the environment                      [string]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+See more at:
+https://github.com/contentful/contentful-cli/tree/master/docs/space/environment/delete
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`space_cmds/environment_cmds/list.js help 1`] = `
+Object {
+  "aliases": Array [
+    "ls",
+  ],
+  "command": "list",
+  "commandDirs": Array [],
+  "output": "Usage: contentful space environment list
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --space-id, -s            ID of the space the environment will belong to                  [string]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+See more at:
+https://github.com/contentful/contentful-cli/tree/master/docs/space/environment/list
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`space_cmds/environment_cmds/use.js help 1`] = `
+Object {
+  "aliases": Array [
+    "u",
+  ],
+  "command": "use",
+  "commandDirs": Array [],
+  "output": "Usage: contentful space environment use
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --environment-id, -e      ID of the Environment within the currently active Space to use for other
+                            commands                                                        [string]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+  --space-id, -s            Space id                                                        [string]
+
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`space_cmds/export.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "export",
+  "commandDirs": Array [],
+  "output": "contentful export
+
+export a space data to a json file
+
+Options:
+  --help                              Show help                                            [boolean]
+  --version                           Show version number                                  [boolean]
+  --space-id                          ID of Space with source data                          [string]
+  --environment-id                    ID of Environment with source data                    [string]
+  --management-token, --mt            Contentful management API token                       [string]
+  --delivery-token, --dt              Contentful delivery API token                         [string]
+  --export-dir                        Defines the path for storing the export json file (default
+                                      path is the current directory)                        [string]
+  --include-drafts                    Include drafts in the exported entries
+                                                                          [boolean] [default: false]
+  --skip-content-model                Skip exporting content models       [boolean] [default: false]
+  --skip-content                      Skip exporting assets and entries   [boolean] [default: false]
+  --skip-roles                        Skip exporting roles and permissions[boolean] [default: false]
+  --skip-tags                         Skip exporting tags                 [boolean] [default: false]
+  --skip-webhooks                     Skip exporting webhooks             [boolean] [default: false]
+  --strip-tags                        Untag assets and entries            [boolean] [default: false]
+  --content-only                      only export entries and assets      [boolean] [default: false]
+  --download-assets                   With this flags assets will also be downloaded       [boolean]
+  --max-allowed-limit                 How many items per page per request   [number] [default: 1000]
+  --host                              Management API host                                   [string]
+  --host-delivery                     Delivery API host                                     [string]
+  --proxy                             Proxy configuration in HTTP auth format:
+                                      [http|https]://host:port or
+                                      [http|https]://user:password@host:port                [string]
+  --include-archived                  Include archived entries in the exported entries
+                                                                          [boolean] [default: false]
+  --include-experience-orchestration  Include Experience Orchestration entities (Components,
+                                      Experience Templates, Data Assemblies, Experience Fragments,
+                                      Experiences, Design Tokens). Requires exo_m1 entitlement on
+                                      the source space.                    [boolean] [default: true]
+  --raw-proxy                         Pass proxy config to Axios instead of creating a custom
+                                      httpsAgent                                           [boolean]
+  --error-log-file                    Full path to the error log file                       [string]
+  --query-entries                     Exports only entries that matches these queries        [array]
+  --query-assets                      Exports only assets that matches these queries         [array]
+  --content-file                      The filename for the exported data                    [string]
+  --save-file                         Save the export as a json file       [boolean] [default: true]
+  --use-verbose-renderer              Display progress in new lines instead of displaying a busy
+                                      spinner and the status in the same line. Useful for CI.
+                                                                          [boolean] [default: false]
+  --timeout                           Timeout in milliseconds for API calls[number] [default: 20000]
+  --retry-limit                       How many times to retry before an operation fails
+                                                                              [number] [default: 10]
+  --header, -H                        Pass an additional HTTP Header                        [string]
+  --skip-editor-interfaces            Skip exporting editor interfaces    [boolean] [default: false]
+  --config                            An optional configuration JSON file containing all the options
+                                      for a single run
+
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`space_cmds/generate.js help 1`] = `
+Object {
+  "aliases": Array [
+    "g",
+  ],
+  "command": "generate",
+  "commandDirs": Array [
+    "generate_cmds",
+  ],
+  "output": "
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]",
+}
+`;
+
+exports[`space_cmds/generate_cmds/migration.js help 1`] = `
+Object {
+  "aliases": Array [
+    "m",
+  ],
+  "command": "migration",
+  "commandDirs": Array [],
+  "output": "Usage: contentful space generate migration
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --management-token, --mt  Content management API token                                    [string]
+  --space-id, -s            ID of the space the content model will belong to                [string]
+  --environment-id, -e      ID of the environment the content model will belong to          [string]
+  --content-type-id, -c     ID of the content type to generate. If not provided, will generate the
+                            migration for the whole content model in the space              [string]
+  --filename, -f            Output filename. If not provided will generate one with the format
+                            SPACE_ID-ENV_ID[-CT_ID]-TIMESTAMP                               [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+  --host                    Management API host                                             [string]
+
+See more at:
+https://github.com/contentful/contentful-cli/tree/master/docs/space/generate/migration
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`space_cmds/import.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "import",
+  "commandDirs": Array [],
+  "output": "Usage: contentful space import --content-file <file>
+
+Options:
+  --help                              Show help                                            [boolean]
+  --version                           Show version number                                  [boolean]
+  --space-id                          ID of the destination space                           [string]
+  --environment-id                    ID the environment in the destination space           [string]
+  --management-token, --mt            Contentful management API token                       [string]
+  --content-file                      JSON file that contains data to import into a space
+                                                                                 [string] [required]
+  --content-model-only                Import only content types           [boolean] [default: false]
+  --skip-content-model                Skip importing content types and locales
+                                                                          [boolean] [default: false]
+  --skip-locales                      Skip importing locales              [boolean] [default: false]
+  --skip-content-publishing           Skips content publishing. Creates content but does not publish
+                                      it                                  [boolean] [default: false]
+  --skip-content-updates              Skips updating existing content, only creates new entries.
+                                                                          [boolean] [default: false]
+  --skip-asset-updates                Skips updating existing assets, only creates new assets.
+                                                                          [boolean] [default: false]
+  --include-experience-orchestration  Import Experience Orchestration entities (designTokens,
+                                      components, experienceTemplates, experienceFragments,
+                                      dataAssemblies, experiences). Requires a space with ExO
+                                      enabled.                             [boolean] [default: true]
+  --error-log-file                    Full path to the error log file                       [string]
+  --host                              Management API host                                   [string]
+  --proxy                             Proxy configuration in HTTP auth format:
+                                      [http|https]://host:port or
+                                      [http|https]://user:password@host:port                [string]
+  --timeout                           Timeout in milliseconds for API calls[number] [default: 20000]
+  --retry-limit                       How many times to retry before an operation fails
+                                                                              [number] [default: 10]
+  --header, -H                        Pass an additional HTTP Header                        [string]
+  --upload-assets                     Upload local asset files downloaded via the --downloadAssets
+                                      option of the export. Requires \`assetsDirectory\`
+                                                                          [boolean] [default: false]
+  --assets-directory                  Path to a directory with an asset export made using the
+                                      --downloadAssets option of the export. Requires \`uploadAssets\`
+                                                                                            [string]
+  --config                            An optional configuration JSON file containing all the options
+                                      for a single run
+
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`space_cmds/list.js help 1`] = `
+Object {
+  "aliases": Array [
+    "ls",
+  ],
+  "command": "list",
+  "commandDirs": Array [],
+  "output": "Usage: contentful space list
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+See more at:
+https://github.com/contentful/contentful-cli/tree/master/docs/space/list
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`space_cmds/migration.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "migration",
+  "commandDirs": Array [],
+  "output": "Parses and runs a migration script on a Contentful space.
+
+Usage: contentful space migration [args] <path-to-script-file>
+
+Script: path to a migration script.
+
+Options:
+  --version                 Show version number                                            [boolean]
+  --space-id, -s            ID of the space to run the migration script on
+  --environment-id, -e      ID of the environment within the space to run the migration script on
+  --management-token, --mt  The Contentful management token to use
+                            This takes precedence over environment variables or .contentfulrc
+  --yes, -y                 Skips any confirmation before applying the migration script    [boolean]
+  --retry-limit, --rt       Number of retries before failure (must be between 0 and 60)     [number]
+  --quiet, -q               Reduce verbosity of information for the execution       [default: false]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+  --host                    Management API host                                             [string]
+  -h, --help                Show help                                                      [boolean]
+  --config                  An optional configuration JSON file containing all the options for a
+                            single run
+
+Examples:
+  contentful space migration  --space-id abcedef my-migration.js
+
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`space_cmds/seed.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "seed",
+  "commandDirs": Array [],
+  "output": "Usage: contentful space seed --template blog
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --template, -t            The template to apply on your Space. All possible options are listed
+                            here: https://github.com/contentful/content-models            [required]
+  --space-id, -s            ID of the Space to seed the data to
+  --management-token, --mt  Contentful management API token                                 [string]
+  --yes                     Skip the confirmation question
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`space_cmds/use.ts help 1`] = `
+Object {
+  "aliases": Array [
+    "u",
+  ],
+  "command": "use",
+  "commandDirs": Array [],
+  "output": "Usage: contentful space use
+
+Options:
+  --help          Show help                                                                [boolean]
+  --version       Show version number                                                      [boolean]
+  --space-id, -s  ID of the Space to use for other commands                                 [string]
+  --header, -H    Pass an additional HTTP Header                                            [string]
+
+Copyright 2026 Contentful",
+}
+`;
+
+exports[`sync.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "sync",
+  "commandDirs": Array [
+    "sync_cmds",
+  ],
+  "output": "contentful sync
+
+Sync a space between Contentful regions
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]",
+}
+`;
+
+exports[`sync_cmds/region.js help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "region",
+  "commandDirs": Array [],
+  "output": "contentful region
+
+Migrate a space between Contentful regions
+
+Options:
+  --help                     Show help                                                     [boolean]
+  --version                  Show version number                                           [boolean]
+  --source-region, --source  Source region (na or eu)               [required] [choices: \\"na\\", \\"eu\\"]
+  --target-region, --target  Target region (na or eu)               [required] [choices: \\"na\\", \\"eu\\"]
+  --source-space-id          Source space ID                                     [string] [required]
+  --target-space-id          Target space ID                                     [string] [required]
+  --environment-id           Environment ID (e.g. master)               [string] [default: \\"master\\"]
+  --source-token             Source CMA token                                    [string] [required]
+  --target-token             Target CMA token                                    [string] [required]
+  --use-verbose-renderer     Display progress in new lines instead of spinner
+                                                                          [boolean] [default: false]
+  --include-taxonomies       Migrate taxonomies (Concepts & Concept Schemes) before importing
+                             content                                      [boolean] [default: false]
+  --source-org-id            Organization ID where taxonomies should be exported from       [string]
+  --target-org-id            Organization ID where taxonomies should be imported to         [string]
+  --skip-content-publishing  Skips content publishing. Creates content but does not publish it
+                                                                           [boolean] [default: true]",
+}
+`;
