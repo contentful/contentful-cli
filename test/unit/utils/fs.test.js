@@ -70,3 +70,7 @@ test('getPath returns absolute path for relative path', function () {
 
   expect(fsUtils.getPath(path)).toBe(expectedPath)
 })
+
+test('getPath keeps absolute paths untouched', function () {
+  expect(fsUtils.getPath('/abs/path')).toBe('/abs/path')
+})

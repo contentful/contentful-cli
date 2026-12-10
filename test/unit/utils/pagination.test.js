@@ -54,3 +54,25 @@ test('does not paginate over single page api results', async () => {
   expect(result.items.length).toBe(1)
   expect(exampleMethod).toHaveBeenCalledTimes(1)
 })
+
+test('passes the query and default order to the client', async () => {
+  const exampleMethod = jest.fn().mockResolvedValue({ items: [], total: 0 })
+  await paginate({
+    client: { exampleMethod },
+    method: 'exampleMethod',
+    query: { 'sys.id': 'x' }
+  })
+  expect(exampleMethod).toHaveBeenCalledWith({
+    limit: 100,
+    skip: 0,
+    order: 'sys.createdAt,sys.id',
+    'sys.id': 'x'
+  })
+})
+
+test('returns an empty collection for an empty response', async () => {
+  const exampleMethod = jest.fn().mockResolvedValue('')
+  await expect(
+    paginate({ client: { exampleMethod }, method: 'exampleMethod' })
+  ).resolves.toEqual({ items: [] })
+})
