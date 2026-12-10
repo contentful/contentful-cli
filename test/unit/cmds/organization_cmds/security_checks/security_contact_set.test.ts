@@ -80,3 +80,31 @@ describe('securityContactSetCheck', () => {
     expect(res.data?.error).toBe('fetch_failed')
   })
 })
+
+describe('securityContactSetCheck response shapes', () => {
+  const run = (resp: unknown) =>
+    securityContactSetCheck.run({
+      client: { raw: { get: jest.fn().mockResolvedValue(resp) } } as any,
+      organizationId: ORG_ID,
+      userId: 'user1',
+      role: 'owner'
+    })
+
+  test('reads items from an unwrapped response', async () => {
+    expect(await run({ items: [{}, {}] })).toEqual({
+      pass: true,
+      data: { contactCount: 2 }
+    })
+  })
+
+  test('reads total from an unwrapped response', async () => {
+    expect(await run({ total: 3 })).toEqual({
+      pass: true,
+      data: { contactCount: 3 }
+    })
+  })
+
+  test('fails when the response is empty', async () => {
+    expect(await run({})).toEqual({ pass: false, data: { contactCount: 0 } })
+  })
+})
