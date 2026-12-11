@@ -145,12 +145,10 @@ async function runInteractiveMode(argv: Params) {
       {
         title: 'Fetching user role in organization',
         task: async () => {
-          /* istanbul ignore if */ // unreachable: the previous task throws when userId cannot be determined
-          if (!client || !userId) throw new Error('Prerequisites not met')
           try {
-            const membershipResp = (await client.raw.get(
+            const membershipResp = (await client!.raw.get(
               `/organizations/${organizationId}/organization_memberships`,
-              { params: { query: userId } }
+              { params: { query: userId! } }
             )) as any
             const items =
               membershipResp?.data?.items || membershipResp?.items || []
@@ -169,12 +167,10 @@ async function runInteractiveMode(argv: Params) {
         task: async (_ctx: any, task: any) => {
           const permissionCheck = checks.find(c => c.id === 'permission_check')
           if (!permissionCheck) return
-          /* istanbul ignore if */ // unreachable: earlier tasks throw before this when client/userId are missing
-          if (!client || !userId) throw new Error('Missing user context')
           const secCtx: SecurityContext = {
-            client,
+            client: client!,
             organizationId,
-            userId,
+            userId: userId!,
             role
           }
           const res = await permissionCheck.run(secCtx)
@@ -193,12 +189,10 @@ async function runInteractiveMode(argv: Params) {
       {
         title: 'Running security checks',
         task: () => {
-          /* istanbul ignore if */ // unreachable: earlier tasks throw before this when client/userId are missing
-          if (!client || !userId) throw new Error('Missing context for checks')
           const secCtx: SecurityContext = {
-            client,
+            client: client!,
             organizationId,
-            userId,
+            userId: userId!,
             role
           }
           return new Listr(
