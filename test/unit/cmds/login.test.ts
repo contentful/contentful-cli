@@ -130,6 +130,20 @@ test('login - prints the OAuth URL instead of opening a browser on linux', async
   log.mockRestore()
 })
 
+test('login - opens the OAuth URL in the browser on macOS', async () => {
+  const platform = Object.getOwnPropertyDescriptor(process, 'platform')!
+  Object.defineProperty(process, 'platform', { value: 'darwin' })
+  try {
+    await loginHandler({ context: {} })
+  } finally {
+    Object.defineProperty(process, 'platform', platform)
+  }
+
+  expect(open).toHaveBeenCalledWith(expect.stringContaining('action=cli'), {
+    wait: false
+  })
+})
+
 test('login - token prompt validates the token format', async () => {
   await loginHandler({ context: {} })
 
