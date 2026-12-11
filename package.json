@@ -72,7 +72,7 @@
     "lint-staged": "^17.0.0",
     "nixt": "^0.5.1",
     "rimraf": "^3.0.2",
-    "semantic-release": "^25.0.2",
+    "semantic-release": "^26.0.0",
     "stream-buffers": "^3.0.2",
     "strip-ansi": "^6.0.0",
     "talkback": "^4.0.0",
