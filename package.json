@@ -17,8 +17,8 @@
     "build:package": "npm run build:standalone && script/package",
     "lint": "eslint bin lib test",
     "test": "npm run test:coverage",
-    "test:coverage": "nyc npm run test:unit",
-    "test:html-coverage": "nyc --reporter=html npm run test:unit",
+    "test:coverage": "npm run test:unit -- --coverage",
+    "test:html-coverage": "npm run test:unit -- --coverage --coverageReporters=html",
     "test:unit": "JEST_SUITE_NAME=\"Unit Tests\" JEST_JUNIT_OUTPUT_NAME=\"unit-tests.xml\" jest --runInBand test/unit/** --verbose",
     "test:unit:watch": "jest test/unit/** --verbose --watch",
     "tsc": "tsc",
@@ -71,7 +71,6 @@
     "jszip": "^3.7.1",
     "lint-staged": "^17.0.0",
     "nixt": "^0.5.1",
-    "nyc": "^18.0.0",
     "rimraf": "^3.0.2",
     "semantic-release": "^25.0.2",
     "stream-buffers": "^3.0.2",
@@ -133,16 +132,6 @@
     "version.js",
     "README.md"
   ],
-  "nyc": {
-    "check-coverage": true,
-    "lines": 80,
-    "reporter": [
-      "lcov",
-      "text"
-    ],
-    "sourceMap": false,
-    "instrument": false
-  },
   "config": {
     "commitizen": {
       "path": "./node_modules/cz-conventional-changelog"
