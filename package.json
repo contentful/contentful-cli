@@ -81,6 +81,7 @@
   },
   "dependencies": {
     "@contentful/app-action-utils": "^1.2.3",
+    "@vercel/detect-agent": "^1.2.7",
     "ast-types": "^0.16.0",
     "bluebird": "^3.5.0",
     "boxen": "^5.1.2",

@@ -4,6 +4,12 @@ const runContentfulExport = require('contentful-export')
 const runContentfulImport = require('contentful-import')
 const { version } = require('../../../../package.json')
 
+jest.mock('@vercel/detect-agent', () => ({
+  determineAgent: jest
+    .fn()
+    .mockResolvedValue({ isAgent: true, agent: { name: 'codex' } })
+}))
+
 jest.mock('fs')
 jest.mock('path')
 jest.mock('contentful-export')
@@ -65,7 +71,7 @@ describe('migrateRegion', () => {
         managementToken: 'sourceToken',
         host: 'api.eu.contentful.com',
         useVerboseRenderer: false,
-        managementApplication: `contentful.cli/${version}`,
+        managementApplication: `contentful.cli/${version}; is-agent=1`,
         managementFeature: 'migrate-region'
       })
     )
@@ -77,7 +83,7 @@ describe('migrateRegion', () => {
         managementToken: 'targetToken',
         host: 'api.contentful.com',
         useVerboseRenderer: false,
-        managementApplication: `contentful.cli/${version}`,
+        managementApplication: `contentful.cli/${version}; is-agent=1`,
         managementFeature: 'migrate-region'
       })
     )
