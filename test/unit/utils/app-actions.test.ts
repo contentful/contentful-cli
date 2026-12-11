@@ -124,7 +124,7 @@ describe('getExportMigration', () => {
 
   test('returns the migration and joins the subset', async () => {
     mockedCallAppAction.mockResolvedValue({
-      result: { message: 'migration code' }
+      result: { message: { migration: 'migration code' } }
     })
     const abortSignal = new AbortController().signal
     await expect(
@@ -133,7 +133,7 @@ describe('getExportMigration', () => {
         subset: ['a', 'b'],
         abortSignal
       })
-    ).resolves.toBe('migration code')
+    ).resolves.toEqual({ migration: 'migration code' })
     expect(mockedCallAppAction).toHaveBeenCalledWith({
       api: baseParams.api,
       appDefinitionId: 'app',
@@ -149,7 +149,9 @@ describe('getExportMigration', () => {
   })
 
   test('sends no subset when none is given', async () => {
-    mockedCallAppAction.mockResolvedValue({ result: { message: 'code' } })
+    mockedCallAppAction.mockResolvedValue({
+      result: { message: { migration: 'code' } }
+    })
     await getExportMigration(baseParams)
     expect(mockedCallAppAction.mock.calls[0][0].parameters.subset).toBe(
       undefined
