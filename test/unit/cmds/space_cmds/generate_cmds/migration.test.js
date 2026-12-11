@@ -19,6 +19,7 @@ const {
 
 jest.mock('../../../../../lib/utils/contentful-clients')
 jest.mock('../../../../../lib/context')
+jest.mock('../../../../../lib/utils/log')
 
 const filePrefix = 'fooSpace'
 
@@ -376,6 +377,98 @@ test('it generates the migration and writes to disk', async () => {
 };
 `
   expect(writeFileSyncMock.mock.calls[0][1]).toBe(expectedContent)
+})
+
+describe('generateMigration with --content-type-id and --filename', () => {
+  const { success, warning } = jest.requireMock('../../../../../lib/utils/log')
+  const contentType = {
+    sys: { id: 'post' },
+    name: 'Post',
+    fields: [
+      { id: 'title', name: 'Title', type: 'Symbol' },
+      { id: 'body', name: 'Body', type: 'Text' },
+      { id: 'slug', name: 'Slug', type: 'Symbol' }
+    ]
+  }
+  const getContentType = jest.fn().mockResolvedValue(contentType)
+  const getEditorInterfaceForContentType = jest.fn()
+  let writeFileSync
+
+  beforeEach(() => {
+    jest.clearAllMocks()
+    writeFileSync = jest.spyOn(fs, 'writeFileSync').mockImplementation()
+    getEnvironmentStub.mockResolvedValueOnce({
+      getContentType,
+      getEditorInterfaceForContentType
+    })
+  })
+
+  afterEach(() => writeFileSync.mockRestore())
+
+  const run = () =>
+    generateMigration({
+      context: {
+        managementToken: 'managementToken',
+        activeSpaceId: filePrefix,
+        activeEnvironmentId: 'fooEnv'
+      },
+      filename: 'out.js',
+      contentTypeId: 'post',
+      header: 'a: b'
+    })
+
+  test('skips fields without a usable control', async () => {
+    getEditorInterfaceForContentType.mockResolvedValueOnce({
+      controls: [
+        { fieldId: 'title', widgetId: 'singleLine' },
+        { fieldId: 'body', widgetNamespace: 'builtin' }
+      ]
+    })
+
+    await run()
+
+    expect(createManagementClient).toHaveBeenCalledWith({
+      accessToken: 'managementToken',
+      feature: 'migration-generate',
+      headers: { a: 'b' }
+    })
+    expect(getEnvironmentStub).toHaveBeenCalledWith('fooEnv')
+    expect(getContentType).toHaveBeenCalledWith('post')
+    const [filename, content] = writeFileSync.mock.calls[0]
+    expect(filename).toBe('out.js')
+    expect(content).toContain(
+      'post.changeFieldControl("title", "builtin", "singleLine", {});'
+    )
+    expect(content).not.toContain('changeFieldControl("body"')
+    expect(content).not.toContain('changeFieldControl("slug"')
+    expect(success).toHaveBeenCalledWith('Migration file created at out.js')
+  })
+
+  test('skips editor interfaces that do not exist', async () => {
+    const { log } = jest.requireMock('../../../../../lib/utils/log')
+    getEditorInterfaceForContentType.mockRejectedValueOnce(
+      new EditorInterfaceNotFoundErrorMock()
+    )
+
+    await run()
+
+    expect(log).toHaveBeenCalledWith(
+      'Skipping editor interfaces. Content type has no fields.'
+    )
+    expect(warning).not.toHaveBeenCalled()
+  })
+
+  test('warns and skips editor interfaces on unexpected errors', async () => {
+    const error = new Error('boom')
+    getEditorInterfaceForContentType.mockRejectedValueOnce(error)
+
+    await run()
+
+    expect(warning).toHaveBeenCalledWith(error)
+    const content = writeFileSync.mock.calls[0][1]
+    expect(content).toContain('post.createField("slug")')
+    expect(content).not.toContain('changeFieldControl')
+  })
 })
 
 afterAll(() => rimraf(`./${filePrefix}*.js`, err => err && console.error(err)))
