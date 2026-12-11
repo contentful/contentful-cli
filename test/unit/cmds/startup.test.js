@@ -3,6 +3,9 @@ const { join } = require('path')
 
 // yargs commandDir requires every command module on each run, so these
 // must only be loaded inside handlers
+jest.mock('@vercel/detect-agent', () => {
+  throw new Error('detect-agent loaded at startup')
+})
 jest.mock('inquirer', () => {
   throw new Error('inquirer loaded at startup')
 })

@@ -1,6 +1,6 @@
 import { handleAsyncError as handle } from '../../utils/async'
 import { proxyObjectToString } from '../../utils/proxy'
-import { version } from '../../../package.json'
+import { getApplicationHeader } from '../../utils/user-agent'
 import { warning } from '../../utils/log'
 import { getHeadersFromOption } from '../../utils/headers'
 import { copyright } from '../../utils/copyright'
@@ -194,7 +194,7 @@ export const importSpace = async (argv: ImportSpaceProps) => {
     ...argv,
     spaceId: activeSpaceId,
     environmentId: activeEnvironmentId,
-    managementApplication: `contentful.cli/${version}`,
+    managementApplication: await getApplicationHeader(),
     managementFeature: feature,
     managementToken,
     host,
