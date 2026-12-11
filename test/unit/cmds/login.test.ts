@@ -110,3 +110,33 @@ test('login - with management-token flag', async () => {
   expect(result).toBe(mockedRcConfig.managementToken)
   expect(prompt).not.toHaveBeenCalled()
 })
+
+test('login - prints the OAuth URL instead of opening a browser on linux', async () => {
+  const platform = Object.getOwnPropertyDescriptor(process, 'platform')!
+  Object.defineProperty(process, 'platform', { value: 'linux' })
+  const log = jest.spyOn(console, 'log').mockImplementation(() => undefined)
+  try {
+    await loginHandler({ context: {} })
+  } finally {
+    Object.defineProperty(process, 'platform', platform)
+  }
+
+  expect(open).not.toHaveBeenCalled()
+  expect(
+    log.mock.calls.some(([msg]) =>
+      String(msg).includes('Unable to open your browser automatically')
+    )
+  ).toBe(true)
+  log.mockRestore()
+})
+
+test('login - token prompt validates the token format', async () => {
+  await loginHandler({ context: {} })
+
+  const [[{ validate }]] = mocks.prompt.mock.calls[0]
+  expect(validate('a'.repeat(43))).toBe(true)
+  expect(validate(` ${'A_-9'.repeat(16)} `)).toBe(true)
+  expect(validate('a'.repeat(42))).toBe(false)
+  expect(validate('a'.repeat(65))).toBe(false)
+  expect(validate('a'.repeat(42) + '!')).toBe(false)
+})
