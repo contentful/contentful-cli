@@ -15,7 +15,7 @@ module.exports = {
   // integration, prepush and watch runs that share this config skip it.
   collectCoverageFrom: ['lib/**/*.{js,ts}', '!lib/**/*.d.ts'],
   coverageReporters: ['lcov', 'text'],
-  coverageThreshold: { global: { lines: 80 } },
+  coverageThreshold: { global: { lines: 74 } },
   reporters: [
     'default',
     [

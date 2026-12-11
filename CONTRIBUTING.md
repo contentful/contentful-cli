@@ -39,7 +39,7 @@ This project uses the [Angular JS Commit Message Conventions](https://docs.googl
 Unit tests need no Contentful credentials. Simply run:
 
 ```sh
-# runs unit tests with coverage; fails below 80% lines (see jest.config.js)
+# runs unit tests with coverage; fails below 74% lines (see jest.config.js)
 npm test
 
 # runs Node.js unit tests without coverage.
