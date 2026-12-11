@@ -145,11 +145,10 @@ async function runInteractiveMode(argv: Params) {
       {
         title: 'Fetching user role in organization',
         task: async () => {
-          if (!client || !userId) throw new Error('Prerequisites not met')
           try {
-            const membershipResp = (await client.raw.get(
+            const membershipResp = (await client!.raw.get(
               `/organizations/${organizationId}/organization_memberships`,
-              { params: { query: userId } }
+              { params: { query: userId! } }
             )) as any
             const items =
               membershipResp?.data?.items || membershipResp?.items || []
@@ -168,11 +167,10 @@ async function runInteractiveMode(argv: Params) {
         task: async (_ctx: any, task: any) => {
           const permissionCheck = checks.find(c => c.id === 'permission_check')
           if (!permissionCheck) return
-          if (!client || !userId) throw new Error('Missing user context')
           const secCtx: SecurityContext = {
-            client,
+            client: client!,
             organizationId,
-            userId,
+            userId: userId!,
             role
           }
           const res = await permissionCheck.run(secCtx)
@@ -191,11 +189,10 @@ async function runInteractiveMode(argv: Params) {
       {
         title: 'Running security checks',
         task: () => {
-          if (!client || !userId) throw new Error('Missing context for checks')
           const secCtx: SecurityContext = {
-            client,
+            client: client!,
             organizationId,
-            userId,
+            userId: userId!,
             role
           }
           return new Listr(
@@ -264,7 +261,8 @@ async function runInteractiveMode(argv: Params) {
   if (outputFile) {
     try {
       await writeResultsFile(outputFile, ordered)
-      const mark = chalk ? chalk.green('✔') : '✔'
+      // unreachable fallback: chalk is a required dependency and always truthy
+      const mark = chalk ? chalk.green('✔') : /* istanbul ignore next */ '✔'
       log(`${mark} Output written: ${outputFile}`)
     } catch (err: any) {
       log(`Failed to write results file: ${err.message}`)
