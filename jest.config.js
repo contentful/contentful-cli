@@ -1,7 +1,7 @@
 module.exports = {
   testTimeout: 15000,
   transform: {
-    '\\.[jt]sx?$': 'babel-jest'
+    '\\.[mc]?[jt]sx?$': 'babel-jest'
   },
   testEnvironment: 'node',
   testEnvironmentOptions: {

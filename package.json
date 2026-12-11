@@ -13,7 +13,7 @@
   "author": "Contentful <opensource@contentful.com>",
   "license": "MIT",
   "scripts": {
-    "build:standalone": "npm run tsc && pkg .",
+    "build:standalone": "npm run tsc && pkg . --sea",
     "build:package": "npm run build:standalone && script/package",
     "lint": "eslint bin lib test",
     "test": "npm run test:coverage",
@@ -104,6 +104,7 @@
     "inquirer-autocomplete-prompt": "^2.0.0",
     "inquirer-select-directory": "^1.2.0",
     "listr": "^0.14.1",
+    "listr2": "11.4.1",
     "lodash": "^4.17.15",
     "mkdirp": "^3.0.0",
     "open": "^8.4.2",
