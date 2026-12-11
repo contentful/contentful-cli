@@ -153,6 +153,17 @@
     "undici": "^8.0.0",
     "@typescript-eslint/eslint-plugin": {
       "typescript": "npm:@typescript/typescript6@^6.0.2"
+    },
+    "contentful-migration": {
+      "uuid": "^11.1.1"
+    },
+    "contentful-import": {
+      "contentful-batch-libs": {
+        "uuid": "^11.1.1"
+      }
+    },
+    "talkback": {
+      "uuid": "^11.1.1"
     }
   },
   "pkg": {
