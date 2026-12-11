@@ -155,7 +155,7 @@ export function createMessageLogStructure(
             messages.push(
               Formatter.details(`property: ${propChain.join(' -> ')}`)
             )
-          } else if (fieldValueChange.length > 0) {
+          } else {
             messages.push(Formatter.details(`property: ${fieldValueChange}`))
           }
         }
