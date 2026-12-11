@@ -50,9 +50,13 @@ version CI uses.
 | Integration tests | `npm run test:integration` |
 | E2E tests (needs a built binary) | `npm run test:e2e` |
 
-Jest's `coverageThreshold` in `jest.config.js` enforces 74% line coverage,
-measured with Jest's default babel (istanbul) provider over `lib/**`, so
-`npm test` fails if your change drops coverage below that.
+Jest's `coverageThreshold` in `jest.config.js` enforces 100% lines, functions,
+branches and statements, measured with the babel (istanbul) provider over
+`lib/**`, so `npm test` fails if your change leaves any code uncovered. New code
+needs unit tests. Code that cannot be unit tested is the exception: exclude a
+file in `collectCoverageFrom` or mark an unreachable branch with
+`/* istanbul ignore if */` / `/* istanbul ignore next */`, and either way give a
+one-line reason next to it so the PR review can check it.
 
 ## Tests need credentials — know which ones you can run
 
