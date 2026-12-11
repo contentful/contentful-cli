@@ -59,3 +59,10 @@ test('should print version number', async () => {
   const { stdout } = await execa(cmd, ['--version'])
   await expect(stdout).toContain(packageVersion)
 })
+
+// Loads the command module inside the binary, so a dependency the binary
+// can't bundle (e.g. an ESM-only package) fails here instead of silently passing
+test('should print help for organization list', async () => {
+  const { stdout } = await execa(cmd, ['organization', 'list', '--help'])
+  expect(stdout).toContain('List your organizations')
+})
