@@ -110,6 +110,15 @@ existing JavaScript as a side effect of an unrelated change.
   `prettier` and `plugin:@typescript-eslint/recommended`.
 - User-facing output goes through `lib/utils/log.js` and the helpers in
   `lib/utils/styles.js` / `lib/utils/emojis.js`, not bare `console.log`.
+- Exit codes (LNT-001): only `handleAsyncError` in `lib/utils/async.ts` calls
+  `process.exit`. In a command, throw and let it handle the error; to fail
+  without an error message (e.g. a report that already shows what failed), set
+  `process.exitCode = 1` as the last statement. The two yargs `.fail` handlers
+  (`lib/cli.ts`, `lib/cmds/config_cmds/add.js`) are the only exceptions, behind
+  an `eslint-disable`: in yargs 13 a custom `.fail` that returns lets the command
+  handler run with arguments that failed validation.
+- Lint rules with a coded message (`LNT-xxx`) are listed in this section, so the
+  code in a lint error leads here.
 
 ## Do not
 

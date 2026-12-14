@@ -320,7 +320,12 @@ async function runInteractiveMode(argv: Params) {
 
   // Determine exit code: if permission_check failed OR task error occurred
   if (taskError || !passed['permission_check']) {
-    process.exit(1)
+    // A failed check is a result, not an error: the table above already says what failed.
+    // We don't throw to handleAsyncError because it would print an extra error after the
+    // table and kill the process at once, which can cut off piped output. Setting
+    // exitCode lets Node flush stdout and exit with 1. Keep this the last statement:
+    // the "exit code is the last step" unit test fails if code is added after it.
+    process.exitCode = 1
   }
 }
 
