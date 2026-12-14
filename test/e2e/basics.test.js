@@ -22,6 +22,7 @@ if (!cmd) {
 }
 
 const packageVersion = require('../../package.json').version
+const compiledPackageVersion = require('../../dist/package.json').version
 const cwd = join(__dirname, '../../', 'build')
 cmd = join(cwd, cmd)
 
@@ -56,6 +57,14 @@ test('should print help message on wrong subcommand', async () => {
 })
 
 test('should print version number', async () => {
-  const { stdout } = await execa(cmd, ['--version'])
-  await expect(stdout).toContain(packageVersion)
+  const nodeCli = join(__dirname, '../../bin/contentful.js')
+  const { stdout: nodeCliVersion } = await execa(process.execPath, [
+    nodeCli,
+    '--version'
+  ])
+  const { stdout: standaloneVersion } = await execa(cmd, ['--version'])
+
+  expect(compiledPackageVersion).toBe(packageVersion)
+  expect(nodeCliVersion).toBe(packageVersion)
+  expect(standaloneVersion).toBe(packageVersion)
 })

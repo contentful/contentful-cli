@@ -28,6 +28,21 @@ afterEach(() => {
   jest.resetAllMocks()
 })
 
+describe('contentful-client', () => {
+  test.each([
+    ['management client', createManagementClient],
+    ['plain client', createPlainClient]
+  ])(
+    'sets the exact application version for a %s',
+    async (_, createClientFactory) => {
+      mockedGetContext.mockResolvedValue({})
+      await createClientFactory({ accessToken: 'accessToken' })
+      expect(mockedCreateClient).toHaveBeenCalledTimes(1)
+      expect(mockedCreateClient.mock.calls[0][0].application).toBe(application)
+    }
+  )
+})
+
 describe('createManagementClient', () => {
   test('uses an https agent built from the context proxy', async () => {
     mockedGetContext.mockResolvedValue({
