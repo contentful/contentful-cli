@@ -1,11 +1,16 @@
 import organizationImport from '../../../../lib/cmds/organization_cmds/import'
 import { createPlainClient } from '../../../../lib/utils/contentful-clients'
 import { readContentFile } from '../../../../lib/cmds/organization_cmds/utils/read-content-file'
+import {
+  displayErrorLog,
+  writeErrorLogFile
+} from 'contentful-batch-libs/dist/logging'
 
 jest.mock('../../../../lib/context')
 jest.mock('../../../../lib/utils/contentful-clients')
 jest.mock('../../../../lib/utils/log')
 jest.mock('../../../../lib/cmds/organization_cmds/utils/read-content-file')
+jest.mock('contentful-batch-libs/dist/logging')
 
 const createTaxonomyConceptMock = (id: string, version?: number) => {
   const concept: any = {
@@ -219,4 +224,68 @@ test('initializes client without taxonomy data', async () => {
   expect(fakeClient.concept.patch).toHaveBeenCalledTimes(0)
   expect(fakeClient.conceptScheme.createWithId).toHaveBeenCalledTimes(0)
   expect(fakeClient.conceptScheme.update).toHaveBeenCalledTimes(0)
+})
+
+test('skips relation patches for concepts without broader or related', async () => {
+  const concept = {
+    ...createTaxonomyConceptMock('1'),
+    broader: [],
+    related: undefined
+  }
+  mockReadContentFile.mockResolvedValue({
+    taxonomy: { concepts: [concept], conceptSchemes: [] }
+  })
+  await organizationImport({
+    organizationId: 'orgId',
+    contentFile: 'path/to/file',
+    silent: true,
+    context: {
+      managementToken: 'managementToken'
+    }
+  })
+
+  expect(fakeClient.concept.createWithId).toHaveBeenCalledWith(
+    { organizationId: 'orgId', conceptId: '1' },
+    expect.not.objectContaining({ broader: expect.anything() })
+  )
+  expect(fakeClient.concept.patch).not.toHaveBeenCalled()
+  expect(fakeClient.conceptScheme.createWithId).not.toHaveBeenCalled()
+  expect(displayErrorLog).not.toHaveBeenCalled()
+})
+
+describe('when the import fails', () => {
+  const error = new Error('read failed')
+
+  beforeEach(() => {
+    mockReadContentFile.mockRejectedValue(error)
+  })
+
+  test('displays and writes the error log to the given file', async () => {
+    await organizationImport({
+      organizationId: 'orgId',
+      contentFile: 'path/to/file',
+      silent: true,
+      errorLogFile: 'errors.json',
+      context: { managementToken: 'managementToken' }
+    })
+
+    const expectedLog = [{ ts: expect.any(String), level: 'error', error }]
+    expect(displayErrorLog).toHaveBeenCalledWith(expectedLog)
+    expect(writeErrorLogFile).toHaveBeenCalledWith('errors.json', expectedLog)
+    expect(fakeClient.concept.createWithId).not.toHaveBeenCalled()
+  })
+
+  test('writes the error log to a default file name', async () => {
+    await organizationImport({
+      organizationId: 'orgId',
+      contentFile: 'path/to/file',
+      silent: true,
+      context: { managementToken: 'managementToken' }
+    })
+
+    expect(writeErrorLogFile).toHaveBeenCalledWith(
+      expect.stringMatching(/^\d+-orgId-import-org-error-log\.json$/),
+      expect.any(Array)
+    )
+  })
 })
