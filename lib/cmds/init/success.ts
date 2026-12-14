@@ -1,5 +1,6 @@
 import chalk from 'chalk'
 import { highlight } from 'cli-highlight'
+import { log } from '../../utils/log'
 
 export type ConnectionType = 'React' | 'Contentful.js' | 'GraphQL' | 'REST API'
 type SuccessProps = {
@@ -81,7 +82,7 @@ export default async function success({
     )
   }
 
-  console.log(
+  log(
     chalk.cyan(
       `\n-----Try your first request-------------------------------------------------------\n`
     ),
@@ -94,7 +95,7 @@ export default async function success({
   switch (connectionType) {
     case 'React':
     case 'GraphQL':
-      console.log(
+      log(
         `Use ${chalk.magenta(
           'GraphiQL'
         )} Playground app and start building your queries: ${chalk.blue(
@@ -106,7 +107,7 @@ export default async function success({
       )
       break
     case 'Contentful.js':
-      console.log(
+      log(
         `Learn more about ${chalk.yellow(
           'Content Delivery API JS'
         )} client library: ${chalk.blue(
@@ -115,7 +116,7 @@ export default async function success({
       )
       break
     case 'REST API':
-      console.log(
+      log(
         `Learn more about Content Delivery API: ${chalk.blue(
           'https://www.contentful.com/developers/docs/references/content-delivery-api'
         )}\n`
@@ -123,7 +124,5 @@ export default async function success({
       break
   }
 
-  console.log(
-    `Share your feedback for this CLI: ${chalk.blue(FEEDBACK_LINK)}\n`
-  )
+  log(`Share your feedback for this CLI: ${chalk.blue(FEEDBACK_LINK)}\n`)
 }

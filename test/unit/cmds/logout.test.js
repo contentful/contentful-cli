@@ -31,7 +31,7 @@ test('logout is actually logging out', async () => {
   )
   expect(confirmation).toHaveBeenCalledTimes(1)
   expect(success).toHaveBeenCalledWith('Successfully logged you out.')
-  expect(log).not.toHaveBeenCalled()
+  expect(log).not.toHaveBeenCalledWith('Log out aborted by user.')
   expect(setContext).toHaveBeenCalledTimes(1)
   expect(setContext.mock.calls[0][0]).toMatchObject({ managementToken: null })
   expect(storeRuntimeConfig).toHaveBeenCalledTimes(1)

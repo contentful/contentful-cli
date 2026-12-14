@@ -1,4 +1,5 @@
 import chalk from 'chalk'
+import { log } from './log'
 import { getConfigPath, getContext } from '../context'
 
 export const tokenInfo = async () => {
@@ -8,7 +9,7 @@ export const tokenInfo = async () => {
   if (!configFilePath || !managementToken) return
 
   const { default: boxen } = await import('boxen')
-  console.log(
+  log(
     boxen(
       `Your management token: ${chalk.dim(
         managementToken

@@ -1,4 +1,5 @@
 import { Argv } from 'yargs'
+import { log } from '../utils/log'
 import { handleAsyncError as handle } from '../utils/async'
 import { getContext } from '../context'
 import { login } from './login'
@@ -30,7 +31,7 @@ export const init = async () => {
   }
 
   if (!context.managementToken)
-    return console.log(
+    return log(
       chalk.red("We couldn't find your access token, please login again!")
     )
 

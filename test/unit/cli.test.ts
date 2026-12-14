@@ -1,4 +1,4 @@
-import { log } from '../../lib/utils/log'
+import { log, error } from '../../lib/utils/log'
 import {
   getCommand,
   buildContext,
@@ -23,6 +23,7 @@ jest.mock('../../lib/cmds/logout', () => ({
 
 const mocks = {
   log: log as jest.Mock,
+  error: error as jest.Mock,
   getCommand: getCommand as jest.Mock,
   buildContext: buildContext as jest.Mock,
   assertContext: assertContext as jest.Mock,
@@ -31,7 +32,6 @@ const mocks = {
 
 const originalArgv = process.argv
 let exit: jest.SpyInstance
-let consoleError: jest.SpyInstance
 
 function runCli(...args: string[]) {
   process.argv = ['node', 'contentful', ...args]
@@ -45,13 +45,11 @@ beforeEach(() => {
   exit = jest
     .spyOn(process, 'exit')
     .mockImplementation((() => undefined) as never)
-  consoleError = jest.spyOn(console, 'error').mockReturnValue(undefined)
 })
 
 afterEach(() => {
   process.argv = originalArgv
   exit.mockRestore()
-  consoleError.mockRestore()
 })
 
 test('runs the middlewares and the handler of a valid command', () => {
@@ -72,10 +70,10 @@ test('runs the middlewares and the handler of a valid command', () => {
 test('prints help and the message for an unknown command and exits 1', () => {
   runCli('nope')
 
-  expect(consoleError).toHaveBeenCalledWith(
+  expect(mocks.error).toHaveBeenCalledWith(
     expect.stringContaining('Usage: contentful <cmd> [args]')
   )
-  expect(consoleError).toHaveBeenCalledWith(
+  expect(mocks.error).toHaveBeenCalledWith(
     expect.stringContaining('Unknown argument: nope')
   )
   expect(exit).toHaveBeenCalledWith(1)
@@ -85,7 +83,7 @@ test('prints help and the message for an unknown command and exits 1', () => {
 test('prints help and the message without a command and exits 1', () => {
   runCli()
 
-  expect(consoleError).toHaveBeenCalledWith('Please specify a command.')
+  expect(mocks.error).toHaveBeenCalledWith('Please specify a command.')
   expect(exit).toHaveBeenCalledWith(1)
 })
 
@@ -106,7 +104,7 @@ test('rethrows yargs errors passed to .fail instead of printing help', () => {
   })
 
   expect(() => runCli('logout')).toThrow('yargs failed')
-  expect(consoleError).not.toHaveBeenCalled()
+  expect(mocks.error).not.toHaveBeenCalled()
   expect(exit).not.toHaveBeenCalled()
 })
 

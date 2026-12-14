@@ -3,6 +3,7 @@ import {
   callAppAction,
   isResultWithError
 } from '@contentful/app-action-utils'
+import { log } from '../../utils/log'
 import chalk from 'chalk'
 import { PlainClientAPI } from 'contentful-management'
 import Listr from 'listr'
@@ -161,8 +162,8 @@ const showEnvironmentChangeset = async ({
     }
   ]).run({ output: '' })
 
-  console.log('\n')
-  console.log(asyncOperations.output)
+  log('\n')
+  log(asyncOperations.output)
 }
 
 module.exports.handler = handle(showEnvironmentChangeset)
