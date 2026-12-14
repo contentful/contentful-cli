@@ -114,7 +114,7 @@ Options:
   --environment-id, -e      Environment id                                                  [string]
   --header, -H              Pass an additional HTTP Header                                  [string]
 
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -138,7 +138,7 @@ Options:
                             environment.                                                    [string]
   --header, -H              Pass an additional HTTP Header                                  [string]
 
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -184,7 +184,7 @@ Options:
   --installation-parameters  JSON string of installation parameter key-value pairs          [string]
   --header, -H               Pass an additional HTTP Header                                 [string]
 
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -207,7 +207,7 @@ Options:
   --force                   Force operation without explicit version                       [boolean]
   --header, -H              Pass an additional HTTP Header                                  [string]
 
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -229,7 +229,7 @@ Options:
   --environment-id          Environment id                                                  [string]
   --header, -H              Pass an additional HTTP Header                                  [string]
 
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -250,7 +250,7 @@ Options:
   --environment-id          Environment id                                                  [string]
   --header, -H              Pass an additional HTTP Header                                  [string]
 
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -280,7 +280,7 @@ Options:
   --installation-parameters  JSON string of installation parameter key-value pairs          [string]
   --header, -H               Pass an additional HTTP Header                                 [string]
 
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -329,7 +329,7 @@ Options:
 
 See more at:
 https://github.com/contentful/contentful-cli/tree/master/docs/login
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -432,7 +432,7 @@ Options:
 
 See more at:
 https://github.com/contentful/contentful-cli/tree/master/docs/organization/export
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -472,7 +472,7 @@ Options:
 
 See more at:
 https://github.com/contentful/contentful-cli/tree/master/docs/organization/list
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -516,7 +516,7 @@ Options:
 
 See more at:
 https://github.com/contentful/contentful-cli/tree/master/docs/organization/export
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -595,7 +595,7 @@ Options:
   --silent                  Suppress command output                                 [default: false]
   --header, -H              Pass an additional HTTP Header                                  [string]
 
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -619,7 +619,7 @@ Options:
 
 See more at:
 https://github.com/contentful/contentful-cli/tree/master/docs/space/accesstoken/list
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -712,7 +712,7 @@ Options:
                                                                                            [boolean]
   --header, -H              Pass an additional HTTP Header                                  [string]
 
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -731,7 +731,7 @@ Options:
   --yes                     Skip the confirmation question
   --header, -H              Pass an additional HTTP Header                                  [string]
 
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -773,7 +773,7 @@ Options:
 
 See more at:
 https://github.com/contentful/contentful-cli/tree/master/docs/space/environment/create
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -794,7 +794,7 @@ Options:
 
 See more at:
 https://github.com/contentful/contentful-cli/tree/master/docs/space/environment/delete
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -816,7 +816,7 @@ Options:
 
 See more at:
 https://github.com/contentful/contentful-cli/tree/master/docs/space/environment/list
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -838,7 +838,7 @@ Options:
   --header, -H              Pass an additional HTTP Header                                  [string]
   --space-id, -s            Space id                                                        [string]
 
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -900,7 +900,7 @@ Options:
   --config                            An optional configuration JSON file containing all the options
                                       for a single run
 
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -945,7 +945,7 @@ Options:
 
 See more at:
 https://github.com/contentful/contentful-cli/tree/master/docs/space/generate/migration
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -996,7 +996,7 @@ Options:
   --config                            An optional configuration JSON file containing all the options
                                       for a single run
 
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -1017,7 +1017,7 @@ Options:
 
 See more at:
 https://github.com/contentful/contentful-cli/tree/master/docs/space/list
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -1050,7 +1050,7 @@ Options:
 Examples:
   contentful space migration  --space-id abcedef my-migration.js
 
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -1071,7 +1071,7 @@ Options:
   --yes                     Skip the confirmation question
   --header, -H              Pass an additional HTTP Header                                  [string]
 
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 
@@ -1090,7 +1090,7 @@ Options:
   --space-id, -s  ID of the Space to use for other commands                                 [string]
   --header, -H    Pass an additional HTTP Header                                            [string]
 
-Copyright 2026 Contentful",
+Copyright YYYY Contentful",
 }
 `;
 

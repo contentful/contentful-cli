@@ -29,11 +29,13 @@ function helpFor(mod) {
     return cli
   }
   return new Promise(resolve => {
-    cli
-      .command(mod)
-      .parse([name, '--help'], (err, argv, output) =>
-        resolve({ output, commandDirs })
-      )
+    cli.command(mod).parse([name, '--help'], (err, argv, output) =>
+      resolve({
+        // lib/utils/copyright.ts uses the current year
+        output: output.replace(/Copyright \d{4}/, 'Copyright YYYY'),
+        commandDirs
+      })
+    )
   })
 }
 
