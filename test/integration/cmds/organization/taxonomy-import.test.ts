@@ -18,34 +18,47 @@ type Result = {
 const cmd = 'organization import'
 
 let cmaClient: PlainClientAPI
+
+const ignoreNotFound = (err: { name?: string }) => {
+  if (err?.name !== 'NotFound') throw err
+}
+
+// The import creates these with fixed ids, and createWithId fails with 422 if
+// they already exist, so every run has to start and end without them. Delete
+// at the current version: hardcoded versions miss whenever an earlier run
+// failed halfway, which left entities behind for every following run.
+async function deleteTaxonomyFixtures() {
+  await cmaClient.conceptScheme
+    .get({ organizationId, conceptSchemeId: 'scheme0' })
+    .then(({ sys }) =>
+      cmaClient.conceptScheme.delete({
+        organizationId,
+        conceptSchemeId: sys.id,
+        version: sys.version
+      })
+    )
+    .catch(ignoreNotFound)
+
+  for (const conceptId of ['concept2', 'concept1', 'concept0']) {
+    await cmaClient.concept
+      .get({ organizationId, conceptId })
+      .then(({ sys }) =>
+        cmaClient.concept.delete({
+          organizationId,
+          conceptId: sys.id,
+          version: sys.version
+        })
+      )
+      .catch(ignoreNotFound)
+  }
+}
+
 describe('organization import', () => {
   beforeAll(async () => {
     cmaClient = createClient({ accessToken }, { type: 'plain' })
+    await deleteTaxonomyFixtures()
   })
-  afterAll(async () => {
-    await Promise.allSettled([
-      cmaClient.conceptScheme.delete({
-        organizationId,
-        conceptSchemeId: 'scheme0',
-        version: 2
-      }),
-      cmaClient.concept.delete({
-        organizationId,
-        conceptId: 'concept2',
-        version: 1
-      }),
-      cmaClient.concept.delete({
-        organizationId,
-        conceptId: 'concept1',
-        version: 2
-      }),
-      cmaClient.concept.delete({
-        organizationId,
-        conceptId: 'concept0',
-        version: 3
-      })
-    ])
-  })
+  afterAll(deleteTaxonomyFixtures)
 
   test('should print help message', done => {
     app()

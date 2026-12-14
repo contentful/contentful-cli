@@ -123,6 +123,9 @@ so tests run from source, not from `dist/`.
 | Integration | `test/integration/**` | drives the CLI with `nixt`, HTTP replayed by `talkback` from `recordings/*.json5` |
 | E2E | `test/e2e/**` | `execa` against the packaged binary in `build/` |
 
+Coverage covers the unit tier only: `npm test` passes `--coverage`, and the
+files counted and the 74% line threshold are set in `jest.config.js`.
+
 `test/proxy.js` starts talkback on port 3333 pointed at `./recordings`, with a
 custom `bodyMatcher` that matches `create-space` tapes on the space name, and an
 `ignoreHeaders` list that keeps `authorization` and user-agent headers out of

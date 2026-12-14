@@ -23,8 +23,16 @@ test('assertLoggedIn when not logged in', async () => {
   await expect(assertLoggedIn()).rejects.toThrowErrorMatchingSnapshot()
 })
 
-test('assertLoggedIn when logged in', async () => {
-  await expect(assertLoggedIn)
+test('assertLoggedIn when logged in via context', async () => {
+  await expect(assertLoggedIn()).resolves.toBeUndefined()
+  expect(getContext).toHaveBeenCalledTimes(1)
+})
+
+test('assertLoggedIn when management token is passed as argument', async () => {
+  await expect(
+    assertLoggedIn({ managementToken: 'argToken' })
+  ).resolves.toBeUndefined()
+  expect(getContext).not.toHaveBeenCalled()
 })
 
 test('assertSpaceIdProvided when provided via args', async () => {
