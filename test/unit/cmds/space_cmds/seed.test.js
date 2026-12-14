@@ -1,6 +1,5 @@
 const { resolve } = require('path')
 const { tmpdir } = require('os')
-const { version } = require('../../../../package.json')
 
 const { spaceSeed } = require('../../../../lib/cmds/space_cmds/seed')
 const { confirmation } = require('../../../../lib/utils/actions')
@@ -12,10 +11,8 @@ const { getLatestGitHubRelease } = require('../../../../lib/utils/github')
 const { log, success } = require('../../../../lib/utils/log')
 const spaceImport = require('contentful-import')
 
-jest.mock('@vercel/detect-agent', () => ({
-  determineAgent: jest
-    .fn()
-    .mockResolvedValue({ isAgent: true, agent: { name: 'claude' } })
+jest.mock('../../../../lib/utils/user-agent', () => ({
+  getApplicationHeader: jest.fn().mockResolvedValue('test-application')
 }))
 
 jest.mock('../../../../lib/utils/actions')
@@ -71,7 +68,7 @@ test('downloads the template and imports it without asking when --yes is passed'
     host: 'api.contentful.com',
     managementToken: 'token',
     managementFeature: 'space-seed',
-    managementApplication: `contentful.cli/${version}; ai-agent claude`
+    managementApplication: 'test-application'
   })
   expect(success.mock.calls[0][0]).toContain('Content model was applied')
 })

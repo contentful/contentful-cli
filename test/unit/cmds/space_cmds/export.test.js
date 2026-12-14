@@ -1,13 +1,10 @@
 const { exportSpace } = require('../../../../lib/cmds/space_cmds/export')
 
-const { version } = require('../../../../package.json')
 const { getContext } = require('../../../../lib/context')
 const contentfulExport = require('contentful-export')
 
-jest.mock('@vercel/detect-agent', () => ({
-  determineAgent: jest
-    .fn()
-    .mockResolvedValue({ isAgent: true, agent: { name: 'claude' } })
+jest.mock('../../../../lib/utils/user-agent', () => ({
+  getApplicationHeader: jest.fn().mockResolvedValue('test-application')
 }))
 
 jest.mock('../../../../lib/context')
@@ -42,7 +39,7 @@ test('it should pass all args to contentful-export', async () => {
   await exportSpace(stubArgv)
   const result = {
     ...stubArgv,
-    managementApplication: `contentful.cli/${version}; ai-agent claude`,
+    managementApplication: 'test-application',
     environmentId: 'master',
     managementToken: 'managementToken',
     spaceId: 'spaceId',

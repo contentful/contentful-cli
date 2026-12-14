@@ -1,13 +1,10 @@
 import { importSpace } from '../../../../lib/cmds/space_cmds/import'
 
-import { version } from '../../../../package.json'
 import { getContext } from '../../../../lib/context'
 import contentfulImport from 'contentful-import'
 
-jest.mock('@vercel/detect-agent', () => ({
-  determineAgent: jest
-    .fn()
-    .mockResolvedValue({ isAgent: true, agent: { name: 'claude' } })
+jest.mock('../../../../lib/utils/user-agent', () => ({
+  getApplicationHeader: jest.fn().mockResolvedValue('test-application')
 }))
 
 jest.mock('../../../../lib/context')
@@ -39,7 +36,7 @@ test('it should pass all args to contentful-import', async () => {
   await importSpace(stubArgv)
   const result = {
     ...stubArgv,
-    managementApplication: `contentful.cli/${version}; ai-agent claude`,
+    managementApplication: 'test-application',
     managementToken: 'managementToken',
     spaceId: 'spaceId',
     environmentId: undefined,

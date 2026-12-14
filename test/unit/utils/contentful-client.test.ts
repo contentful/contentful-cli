@@ -5,11 +5,10 @@ import {
 import { createClient } from 'contentful-management'
 import { getContext } from '../../../lib/context'
 import { agentFromProxy } from '../../../lib/utils/proxy'
-import { version } from '../../../package.json'
-import { determineAgent } from '@vercel/detect-agent'
+import { getApplicationHeader } from '../../../lib/utils/user-agent'
 
 jest.mock('contentful-management', () => ({ createClient: jest.fn() }))
-jest.mock('@vercel/detect-agent', () => ({ determineAgent: jest.fn() }))
+jest.mock('../../../lib/utils/user-agent')
 jest.mock('../../../lib/context')
 jest.mock('../../../lib/utils/proxy')
 
@@ -18,13 +17,11 @@ const mockedGetContext = getContext as jest.Mock
 const mockedAgentFromProxy = agentFromProxy as jest.Mock
 const httpsAgent = { agent: true }
 const proxy = { host: 'proxy.local', port: 8080 }
-const application = `contentful.cli/${version}; ai-agent none`
+const application = 'test-application'
 
 let logSpy: jest.SpyInstance
 beforeEach(() => {
-  jest
-    .mocked(determineAgent)
-    .mockResolvedValue({ isAgent: false, agent: undefined })
+  jest.mocked(getApplicationHeader).mockResolvedValue(application)
   mockedAgentFromProxy.mockReturnValue({ httpsAgent })
   logSpy = jest.spyOn(console, 'log').mockImplementation(() => undefined)
 })
@@ -34,39 +31,25 @@ afterEach(() => {
 })
 
 describe('contentful-client', () => {
-  describe.each([
+  test.each([
     ['management', createManagementClient],
     ['plain', createPlainClient]
-  ])('%s client', (_, createClientFactory) => {
-    test.each([true, false])(
-      'tracks agent detection result %s',
-      async isAgent => {
-        mockedGetContext.mockResolvedValue({})
-        jest
-          .mocked(determineAgent)
-          .mockResolvedValue(
-            isAgent
-              ? { isAgent: true, agent: { name: 'claude' } }
-              : { isAgent: false, agent: undefined }
-          )
+  ])(
+    'passes the application header to the %s client',
+    async (_, createClientFactory) => {
+      mockedGetContext.mockResolvedValue({})
 
-        await createClientFactory({
-          accessToken: 'accessToken',
-          feature: 'test'
-        })
+      await createClientFactory({
+        accessToken: 'accessToken',
+        feature: 'test'
+      })
 
-        expect(mockedCreateClient).toHaveBeenCalledTimes(1)
-        expect(mockedCreateClient.mock.calls[0][0]).toEqual(
-          expect.objectContaining({
-            application: `contentful.cli/${version}; ai-agent ${
-              isAgent ? 'claude' : 'none'
-            }`,
-            feature: 'test'
-          })
-        )
-      }
-    )
-  })
+      expect(mockedCreateClient).toHaveBeenCalledTimes(1)
+      expect(mockedCreateClient.mock.calls[0][0]).toEqual(
+        expect.objectContaining({ application, feature: 'test' })
+      )
+    }
+  )
 })
 
 describe('createManagementClient', () => {

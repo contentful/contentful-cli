@@ -1,10 +1,10 @@
 const { readdirSync } = require('fs')
 const { join } = require('path')
 
-// Loading the detector is safe, but command discovery must not run detection.
-jest.mock('@vercel/detect-agent', () => ({
-  determineAgent: jest.fn(() => {
-    throw new Error('agent detection ran at startup')
+// Command discovery must not calculate request headers.
+jest.mock('../../../lib/utils/user-agent', () => ({
+  getApplicationHeader: jest.fn(() => {
+    throw new Error('application header calculated at startup')
   })
 }))
 
