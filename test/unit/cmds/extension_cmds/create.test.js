@@ -275,3 +275,26 @@ test('Creates extension and reads srcdoc from disk', async () => {
     `${successEmoji} Successfully created extension:\n`
   )
 })
+
+test('Creates extension with a given id', async () => {
+  const createUiExtensionWithId = jest.fn().mockResolvedValue({
+    extension: { name: 'Widget', src: 'https://awesome.extension' },
+    sys: { id: 'my-id', version: 1 }
+  })
+  createManagementClient.mockResolvedValueOnce({
+    getSpace: async () => ({
+      getEnvironment: async () => ({ createUiExtensionWithId })
+    })
+  })
+
+  await createExtensionHandler({
+    id: 'my-id',
+    name: 'Widget',
+    src: 'https://awesome.extension',
+    ...defaults
+  })
+
+  expect(createUiExtensionWithId).toHaveBeenCalledWith('my-id', {
+    extension: { name: 'Widget', src: 'https://awesome.extension' }
+  })
+})
