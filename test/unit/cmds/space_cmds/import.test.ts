@@ -7,7 +7,7 @@ import contentfulImport from 'contentful-import'
 jest.mock('@vercel/detect-agent', () => ({
   determineAgent: jest
     .fn()
-    .mockResolvedValue({ isAgent: true, agent: { name: 'codex' } })
+    .mockResolvedValue({ isAgent: true, agent: { name: 'claude' } })
 }))
 
 jest.mock('../../../../lib/context')
@@ -39,7 +39,7 @@ test('it should pass all args to contentful-import', async () => {
   await importSpace(stubArgv)
   const result = {
     ...stubArgv,
-    managementApplication: `contentful.cli/${version}; ai-agent codex`,
+    managementApplication: `contentful.cli/${version}; ai-agent claude`,
     managementToken: 'managementToken',
     spaceId: 'spaceId',
     environmentId: undefined,

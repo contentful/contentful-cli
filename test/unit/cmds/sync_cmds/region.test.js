@@ -7,7 +7,7 @@ const { version } = require('../../../../package.json')
 jest.mock('@vercel/detect-agent', () => ({
   determineAgent: jest
     .fn()
-    .mockResolvedValue({ isAgent: true, agent: { name: 'codex' } })
+    .mockResolvedValue({ isAgent: true, agent: { name: 'claude' } })
 }))
 
 jest.mock('fs')
@@ -71,7 +71,7 @@ describe('migrateRegion', () => {
         managementToken: 'sourceToken',
         host: 'api.eu.contentful.com',
         useVerboseRenderer: false,
-        managementApplication: `contentful.cli/${version}; ai-agent codex`,
+        managementApplication: `contentful.cli/${version}; ai-agent claude`,
         managementFeature: 'migrate-region'
       })
     )
@@ -83,7 +83,7 @@ describe('migrateRegion', () => {
         managementToken: 'targetToken',
         host: 'api.contentful.com',
         useVerboseRenderer: false,
-        managementApplication: `contentful.cli/${version}; ai-agent codex`,
+        managementApplication: `contentful.cli/${version}; ai-agent claude`,
         managementFeature: 'migrate-region'
       })
     )

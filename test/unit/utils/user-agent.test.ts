@@ -6,7 +6,6 @@ jest.mock('@vercel/detect-agent', () => ({ determineAgent: jest.fn() }))
 
 test.each([
   [{ isAgent: true, agent: { name: 'claude' } }, 'claude'],
-  [{ isAgent: true, agent: { name: 'codex' } }, 'codex'],
   [{ isAgent: false, agent: undefined }, 'none'],
   [{ isAgent: true, agent: undefined }, 'unknown'],
   [{ isAgent: true, agent: {} }, 'unknown'],

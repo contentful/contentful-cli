@@ -13,7 +13,7 @@ jest.mock('contentful-import')
 jest.mock('@vercel/detect-agent', () => ({
   determineAgent: jest.fn().mockResolvedValue({
     isAgent: true,
-    agent: { name: 'codex' }
+    agent: { name: 'claude' }
   })
 }))
 
@@ -40,7 +40,7 @@ test('passes agent attribution to the seed import', async () => {
 
   expect(contentfulImport).toHaveBeenCalledWith(
     expect.objectContaining({
-      managementApplication: `contentful.cli/${version}; ai-agent codex`,
+      managementApplication: `contentful.cli/${version}; ai-agent claude`,
       managementFeature: 'space-seed'
     })
   )

@@ -15,7 +15,7 @@ const spaceImport = require('contentful-import')
 jest.mock('@vercel/detect-agent', () => ({
   determineAgent: jest
     .fn()
-    .mockResolvedValue({ isAgent: true, agent: { name: 'codex' } })
+    .mockResolvedValue({ isAgent: true, agent: { name: 'claude' } })
 }))
 
 jest.mock('../../../../lib/utils/actions')
@@ -71,7 +71,7 @@ test('downloads the template and imports it without asking when --yes is passed'
     host: 'api.contentful.com',
     managementToken: 'token',
     managementFeature: 'space-seed',
-    managementApplication: `contentful.cli/${version}; ai-agent codex`
+    managementApplication: `contentful.cli/${version}; ai-agent claude`
   })
   expect(success.mock.calls[0][0]).toContain('Content model was applied')
 })

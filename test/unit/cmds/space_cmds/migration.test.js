@@ -7,7 +7,7 @@ const { runMigration } = require('contentful-migration/built/bin/cli')
 jest.mock('@vercel/detect-agent', () => ({
   determineAgent: jest
     .fn()
-    .mockResolvedValue({ isAgent: true, agent: { name: 'codex' } })
+    .mockResolvedValue({ isAgent: true, agent: { name: 'claude' } })
 }))
 
 jest.mock('../../../../lib/context')
@@ -29,7 +29,7 @@ test('it should pass all args to the migration', async () => {
   await migration(stubArgv)
   const result = {
     ...stubArgv,
-    managementApplication: `contentful.cli/${version}; ai-agent codex`,
+    managementApplication: `contentful.cli/${version}; ai-agent claude`,
     spaceId: 'spaceId',
     environmentId: 'master',
     accessToken: 'managementToken',

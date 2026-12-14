@@ -46,7 +46,7 @@ describe('contentful-client', () => {
           .mocked(determineAgent)
           .mockResolvedValue(
             isAgent
-              ? { isAgent: true, agent: { name: 'codex' } }
+              ? { isAgent: true, agent: { name: 'claude' } }
               : { isAgent: false, agent: undefined }
           )
 
@@ -59,7 +59,7 @@ describe('contentful-client', () => {
         expect(mockedCreateClient.mock.calls[0][0]).toEqual(
           expect.objectContaining({
             application: `contentful.cli/${version}; ai-agent ${
-              isAgent ? 'codex' : 'none'
+              isAgent ? 'claude' : 'none'
             }`,
             feature: 'test'
           })

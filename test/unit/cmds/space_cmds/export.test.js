@@ -7,7 +7,7 @@ const contentfulExport = require('contentful-export')
 jest.mock('@vercel/detect-agent', () => ({
   determineAgent: jest
     .fn()
-    .mockResolvedValue({ isAgent: true, agent: { name: 'codex' } })
+    .mockResolvedValue({ isAgent: true, agent: { name: 'claude' } })
 }))
 
 jest.mock('../../../../lib/context')
@@ -42,7 +42,7 @@ test('it should pass all args to contentful-export', async () => {
   await exportSpace(stubArgv)
   const result = {
     ...stubArgv,
-    managementApplication: `contentful.cli/${version}; ai-agent codex`,
+    managementApplication: `contentful.cli/${version}; ai-agent claude`,
     environmentId: 'master',
     managementToken: 'managementToken',
     spaceId: 'spaceId',

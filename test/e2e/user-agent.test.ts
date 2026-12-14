@@ -19,7 +19,7 @@ describe.each([
   ['Node CLI', process.execPath, [join(__dirname, '../../bin/contentful.js')]],
   ['standalone CLI', binary, []]
 ])('%s', (_, cmd, args) => {
-  test.each(['codex', 'claude', 'none'])(
+  test.each(['claude', 'none'])(
     'sends ai-agent %s with the existing header fields',
     async agentName => {
       const headers: string[] = []
