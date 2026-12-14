@@ -26,24 +26,27 @@ const compiledPackageVersion = require('../../dist/package.json').version
 const cwd = join(__dirname, '../../', 'build')
 cmd = join(cwd, cmd)
 
+// lib/utils/copyright.ts uses the current year
+const withoutYear = text => text.replace(/Copyright \d{4}/, 'Copyright YYYY')
+
 test('should return code 1 when errors exist no args', async () => {
   try {
     await execa(cmd)
     throw new Error('CLI should exit with error')
   } catch (error) {
     expect(error.exitCode).toBe(1)
-    expect(error.stderr).toMatchSnapshot()
+    expect(withoutYear(error.stderr)).toMatchSnapshot()
   }
 })
 
 test('should print help message', async () => {
   const { stdout } = await execa(cmd, ['--help'])
-  expect(stdout).toMatchSnapshot()
+  expect(withoutYear(stdout)).toMatchSnapshot()
 })
 
 test('should print help message on shortcut', async () => {
   const { stdout } = await execa(cmd, ['-h'])
-  expect(stdout).toMatchSnapshot()
+  expect(withoutYear(stdout)).toMatchSnapshot()
 })
 
 test('should print help message on wrong subcommand', async () => {
@@ -52,7 +55,7 @@ test('should print help message on wrong subcommand', async () => {
     throw new Error('CLI should exit with error')
   } catch (error) {
     expect(error.exitCode).toBe(1)
-    expect(error.stderr).toMatchSnapshot()
+    expect(withoutYear(error.stderr)).toMatchSnapshot()
   }
 })
 
