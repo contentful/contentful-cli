@@ -1,11 +1,15 @@
 const { readdirSync } = require('fs')
 const { join } = require('path')
 
+// Loading the detector is safe, but command discovery must not run detection.
+jest.mock('@vercel/detect-agent', () => ({
+  determineAgent: jest.fn(() => {
+    throw new Error('agent detection ran at startup')
+  })
+}))
+
 // yargs commandDir requires every command module on each run, so these
 // must only be loaded inside handlers
-jest.mock('@vercel/detect-agent', () => {
-  throw new Error('detect-agent loaded at startup')
-})
 jest.mock('inquirer', () => {
   throw new Error('inquirer loaded at startup')
 })

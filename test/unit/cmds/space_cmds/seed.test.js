@@ -71,7 +71,7 @@ test('downloads the template and imports it without asking when --yes is passed'
     host: 'api.contentful.com',
     managementToken: 'token',
     managementFeature: 'space-seed',
-    managementApplication: `contentful.cli/${version}; is-agent=1`
+    managementApplication: `contentful.cli/${version}; ai-agent codex`
   })
   expect(success.mock.calls[0][0]).toContain('Content model was applied')
 })

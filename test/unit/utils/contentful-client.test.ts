@@ -18,7 +18,7 @@ const mockedGetContext = getContext as jest.Mock
 const mockedAgentFromProxy = agentFromProxy as jest.Mock
 const httpsAgent = { agent: true }
 const proxy = { host: 'proxy.local', port: 8080 }
-const application = `contentful.cli/${version}; is-agent=0`
+const application = `contentful.cli/${version}; ai-agent none`
 
 let logSpy: jest.SpyInstance
 beforeEach(() => {
@@ -58,8 +58,8 @@ describe('contentful-client', () => {
         expect(mockedCreateClient).toHaveBeenCalledTimes(1)
         expect(mockedCreateClient.mock.calls[0][0]).toEqual(
           expect.objectContaining({
-            application: `contentful.cli/${version}; is-agent=${
-              isAgent ? 1 : 0
+            application: `contentful.cli/${version}; ai-agent ${
+              isAgent ? 'codex' : 'none'
             }`,
             feature: 'test'
           })

@@ -29,7 +29,7 @@ test('it should pass all args to the migration', async () => {
   await migration(stubArgv)
   const result = {
     ...stubArgv,
-    managementApplication: `contentful.cli/${version}; is-agent=1`,
+    managementApplication: `contentful.cli/${version}; ai-agent codex`,
     spaceId: 'spaceId',
     environmentId: 'master',
     accessToken: 'managementToken',

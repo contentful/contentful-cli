@@ -71,7 +71,7 @@ describe('migrateRegion', () => {
         managementToken: 'sourceToken',
         host: 'api.eu.contentful.com',
         useVerboseRenderer: false,
-        managementApplication: `contentful.cli/${version}; is-agent=1`,
+        managementApplication: `contentful.cli/${version}; ai-agent codex`,
         managementFeature: 'migrate-region'
       })
     )
@@ -83,7 +83,7 @@ describe('migrateRegion', () => {
         managementToken: 'targetToken',
         host: 'api.contentful.com',
         useVerboseRenderer: false,
-        managementApplication: `contentful.cli/${version}; is-agent=1`,
+        managementApplication: `contentful.cli/${version}; ai-agent codex`,
         managementFeature: 'migrate-region'
       })
     )

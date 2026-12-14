@@ -42,7 +42,7 @@ test('it should pass all args to contentful-export', async () => {
   await exportSpace(stubArgv)
   const result = {
     ...stubArgv,
-    managementApplication: `contentful.cli/${version}; is-agent=1`,
+    managementApplication: `contentful.cli/${version}; ai-agent codex`,
     environmentId: 'master',
     managementToken: 'managementToken',
     spaceId: 'spaceId',

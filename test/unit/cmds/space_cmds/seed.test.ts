@@ -40,7 +40,7 @@ test('passes agent attribution to the seed import', async () => {
 
   expect(contentfulImport).toHaveBeenCalledWith(
     expect.objectContaining({
-      managementApplication: `contentful.cli/${version}; is-agent=1`,
+      managementApplication: `contentful.cli/${version}; ai-agent codex`,
       managementFeature: 'space-seed'
     })
   )

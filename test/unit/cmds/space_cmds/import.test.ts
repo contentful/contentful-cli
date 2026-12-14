@@ -39,7 +39,7 @@ test('it should pass all args to contentful-import', async () => {
   await importSpace(stubArgv)
   const result = {
     ...stubArgv,
-    managementApplication: `contentful.cli/${version}; is-agent=1`,
+    managementApplication: `contentful.cli/${version}; ai-agent codex`,
     managementToken: 'managementToken',
     spaceId: 'spaceId',
     environmentId: undefined,
