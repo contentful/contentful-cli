@@ -59,3 +59,24 @@ describe('auditLoggingConfiguredCheck', () => {
     expect(res.data.error).toBe('fetch_failed')
   })
 })
+
+describe('auditLoggingConfiguredCheck response shapes', () => {
+  const run = (resp: unknown) =>
+    auditLoggingConfiguredCheck.run({
+      client: { raw: { get: jest.fn().mockResolvedValue(resp) } } as any,
+      organizationId: ORG,
+      userId: 'u1',
+      role: 'owner'
+    })
+
+  test('reads items from an unwrapped response', async () => {
+    expect(await run({ items: [{}] })).toEqual({
+      pass: true,
+      data: { itemCount: 1 }
+    })
+  })
+
+  test('fails when the response has no items', async () => {
+    expect(await run({})).toEqual({ pass: false, data: { itemCount: 0 } })
+  })
+})
