@@ -27,6 +27,7 @@ yargs
     if (err) throw err
     console.error(yargs.help())
     console.error(msg)
+    // eslint-disable-next-line no-restricted-syntax -- LNT-001 exception: yargs 13 runs the command handler if a custom .fail returns
     process.exit(1)
   })
   .parse(process.argv.slice(2), (_, argv, output) => {
