@@ -112,8 +112,11 @@ existing JavaScript as a side effect of an unrelated change.
   patch, so it is not a safe "no release" type here.
 - Prettier config is `.prettierrc`; eslint extends `eslint:recommended`,
   `prettier` and `plugin:@typescript-eslint/recommended`.
-- User-facing output goes through `lib/utils/log.js` and the helpers in
-  `lib/utils/styles.js` / `lib/utils/emojis.js`, not bare `console.log`.
+- Output (LNT-002): user-facing output goes through `lib/utils/log.js` and the
+  helpers in `lib/utils/styles.js` / `lib/utils/emojis.js`, never `console`.
+  Use `log` (stdout), `warning`/`success` (stdout, styled), `error` (stderr,
+  red) or `logError`. `lib/utils/log.js` is the only file allowed to touch
+  `console`; lint fails on any other use in `lib/` and `bin/`.
 - Exit codes (LNT-001): only `handleAsyncError` in `lib/utils/async.ts` calls
   `process.exit`. In a command, throw and let it handle the error; to fail
   without an error message (e.g. a report that already shows what failed), set
