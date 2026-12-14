@@ -1,8 +1,9 @@
 import boxen from 'boxen'
 import chalk from 'chalk'
+import { log } from '../../utils/log'
 
 export default function greetings() {
-  console.log(
+  log(
     boxen(
       `Launch your projects faster with modern content platform!
 Start building and enable your content editors and codebase with powerful tools!`,

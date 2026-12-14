@@ -6,7 +6,7 @@ import * as showCmd from '../../../../lib/cmds/merge_cmds/show'
 import { mergeErrors } from '../../../../lib/utils/merge/errors'
 import { prepareMergeCommand } from '../../../../lib/utils/merge/prepare-merge-command'
 import { printChangesetMessages } from '../../../../lib/utils/merge/print-changeset-messages'
-import { logError } from '../../../../lib/utils/log'
+import { log, logError } from '../../../../lib/utils/log'
 
 jest.mock('../../../../lib/utils/merge/prepare-merge-command')
 jest.mock('../../../../lib/utils/merge/print-changeset-messages')
@@ -440,7 +440,6 @@ describe('merge show handler', () => {
     } as unknown as PlainClientAPI['appActionCall']
   }
   let exit: jest.SpyInstance
-  let log: jest.SpyInstance
 
   beforeEach(() => {
     jest.clearAllMocks()
@@ -456,12 +455,10 @@ describe('merge show handler', () => {
     exit = jest
       .spyOn(process, 'exit')
       .mockImplementation(() => undefined as never)
-    log = jest.spyOn(console, 'log').mockImplementation(() => undefined)
   })
 
   afterEach(() => {
     exit.mockRestore()
-    log.mockRestore()
   })
 
   it('prints only content type changes of the diff', async () => {

@@ -1,4 +1,5 @@
 import chalk from 'chalk'
+import { log } from '../utils/log'
 import { Argv } from 'yargs'
 import { handleAsyncError as handle } from '../utils/async'
 
@@ -22,7 +23,7 @@ export const feedback = async () => {
 }
 
 export function logFeedbackNudge() {
-  console.log(`Have any feedback for the ${chalk.blue('Conte')}${chalk.yellow(
+  log(`Have any feedback for the ${chalk.blue('Conte')}${chalk.yellow(
     'ntful'
   )}${chalk.red(
     ' CLI'
