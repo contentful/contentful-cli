@@ -129,7 +129,7 @@ test('create space - throws error when sth goes wrong', async () => {
   createSpaceStub.mockRejectedValueOnce(new Error(errorMessage))
   await expect(
     spaceCreate({ context: { managementToken: 'management-token' } })
-  ).rejects.toThrowError(errorMessage)
+  ).rejects.toThrow(errorMessage)
   expect(fakeClient.createSpace).toHaveBeenCalledTimes(1)
   expect(mocks.prompt).not.toHaveBeenCalled()
   expect(spaceUse).not.toHaveBeenCalled()
@@ -139,11 +139,27 @@ test('abort space creation when saying no', async () => {
   const spaceData = {
     name: 'space name'
   }
-  createSpaceStub.mockRejectedValueOnce(new AbortedError())
-  await expect(
-    spaceCreate({ ...defaults, ...spaceData })
-  ).rejects.toThrowError()
+  mocks.confirmation.mockResolvedValueOnce(false)
+  await expect(spaceCreate({ ...defaults, ...spaceData })).rejects.toThrow(
+    AbortedError
+  )
+  expect(mocks.confirmation).toHaveBeenCalledWith(
+    'Do you want to confirm the space creation?',
+    { hint: 'Pass --yes to skip this confirmation.' }
+  )
+  expect(fakeClient.createSpace).not.toHaveBeenCalled()
   expect(spaceUse).not.toHaveBeenCalled()
+})
+
+test('skip confirmation with --yes', async () => {
+  const result = await spaceCreate({
+    ...defaults,
+    name: 'space name',
+    yes: true
+  })
+  expect(result).toBeTruthy()
+  expect(mocks.confirmation).not.toHaveBeenCalled()
+  expect(fakeClient.createSpace).toHaveBeenCalledTimes(1)
 })
 
 test('create space and use it as default for further commands', async () => {

@@ -122,3 +122,46 @@ test('logError - precondition failed', () => {
   expect(wrap).toHaveBeenCalledTimes(1)
   expect(frame).not.toHaveBeenCalled()
 })
+
+describe('logError details', () => {
+  let errorSpy
+  beforeEach(() => {
+    errorStyle.mockImplementation(val => val)
+    errorSpy = jest.spyOn(console, 'error').mockImplementation(() => undefined)
+  })
+  afterEach(() => {
+    errorStyle.mockReset()
+    errorSpy.mockRestore()
+  })
+
+  test('logs each validation error that has a path and details', () => {
+    const error = new Error(
+      JSON.stringify({
+        message: 'Validation error',
+        details: {
+          errors: [
+            { path: ['fields', 'title'], details: 'is required' },
+            { name: 'no path or details' }
+          ]
+        }
+      })
+    )
+    logError(error)
+    expect(errorStyle).toHaveBeenCalledWith('is required at fields/title')
+    expect(errorStyle).toHaveBeenCalledTimes(2)
+    expect(frame).toHaveBeenCalledTimes(1)
+  })
+
+  test('skips the list when details carry no errors', () => {
+    logError(new Error(JSON.stringify({ message: 'x', details: {} })))
+    expect(errorStyle).toHaveBeenCalledTimes(1)
+  })
+
+  test('logs values without an own message property', () => {
+    logError({ toString: () => 'plain object' })
+    expect(errorStyle).toHaveBeenCalledWith(
+      expect.stringContaining('Error: undefined')
+    )
+    expect(frame).not.toHaveBeenCalled()
+  })
+})

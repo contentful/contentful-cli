@@ -6,13 +6,7 @@ import {
 import { PlainClientAPI } from 'contentful-management'
 
 const SubsetTransform = {
-  to: (input: string[]) => input.join(','),
-  from: (input?: string) => {
-    if (!input) {
-      return []
-    }
-    return input.replace(/\s+/g, '').split(',')
-  }
+  to: (input: string[]) => input.join(',')
 }
 
 export function toJSMigration(tsMigration: string): string {

@@ -78,3 +78,41 @@ test('separator', () => {
   const sep = stripAnsi(separator())
   expect(sep.length).toBe(DEFAULT_COLUMNS)
 })
+
+test('frame without wrapping skips wrap-ansi', () => {
+  frame('Foo', false, false)
+  expect(wrapAnsi).not.toHaveBeenCalled()
+})
+
+test('separator with a custom width', () => {
+  expect(separator(5)).toBe('═════')
+})
+
+test('indent prefixes every line', () => {
+  const { indent } = require('../../../lib/utils/text')
+  expect(indent('a\n  b')).toBe('\n    a\n    b')
+})
+
+describe('column defaults at load time', () => {
+  const columns = process.stdout.columns
+  afterEach(() => {
+    process.stdout.columns = columns
+  })
+  const load = () => {
+    let text
+    jest.isolateModules(() => {
+      text = require('../../../lib/utils/text')
+    })
+    return text
+  }
+
+  test('falls back to 80 columns when stdout has none', () => {
+    process.stdout.columns = undefined
+    expect(load().DEFAULT_COLUMNS).toBe(80)
+  })
+
+  test('never goes below 40 columns', () => {
+    process.stdout.columns = 20
+    expect(load().DEFAULT_COLUMNS).toBe(40)
+  })
+})

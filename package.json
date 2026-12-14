@@ -17,8 +17,8 @@
     "build:package": "npm run build:standalone && script/package",
     "lint": "eslint bin lib test",
     "test": "npm run test:coverage",
-    "test:coverage": "nyc npm run test:unit",
-    "test:html-coverage": "nyc --reporter=html npm run test:unit",
+    "test:coverage": "npm run test:unit -- --coverage",
+    "test:html-coverage": "npm run test:unit -- --coverage --coverageReporters=html",
     "test:unit": "JEST_SUITE_NAME=\"Unit Tests\" JEST_JUNIT_OUTPUT_NAME=\"unit-tests.xml\" jest --runInBand test/unit/** --verbose",
     "test:unit:watch": "jest test/unit/** --verbose --watch",
     "tsc": "tsc",
@@ -30,7 +30,6 @@
     "test:e2e": "JEST_SUITE_NAME=\"Unit Tests\" JEST_JUNIT_OUTPUT_NAME=\"e2e-tests.xml\" cross-env jest --testPathPattern=test/e2e --verbose",
     "precommit": "npm run prettier:write && lint-staged",
     "prepush": "jest --changedSince main test/unit/**",
-    "prepublishOnly": "npm run build:package",
     "prettier": "prettier --config .prettierrc \"./*.js\" \"{./lib,./test,./docs,.}/**/*.{js,json,md}\"",
     "prettier:write": "npm run prettier -- --write",
     "prettier:debug": "npm run prettier -- --debug-check",
@@ -71,7 +70,6 @@
     "jszip": "^3.7.1",
     "lint-staged": "^17.0.0",
     "nixt": "^0.5.1",
-    "nyc": "^18.0.0",
     "rimraf": "^3.0.2",
     "semantic-release": "^25.0.2",
     "stream-buffers": "^3.0.2",
@@ -115,7 +113,7 @@
     "recast": "^0.24.0",
     "rxjs": "^7.3.0",
     "shell-escape": "^0.2.0",
-    "tar": "^7.4.3",
+    "tar": "^8.0.2",
     "to-ast": "^1.0.0",
     "tree-kill": "^1.2.2",
     "typescript": "^7.0.0",
@@ -134,16 +132,6 @@
     "version.js",
     "README.md"
   ],
-  "nyc": {
-    "check-coverage": true,
-    "lines": 80,
-    "reporter": [
-      "lcov",
-      "text"
-    ],
-    "sourceMap": false,
-    "instrument": false
-  },
   "config": {
     "commitizen": {
       "path": "./node_modules/cz-conventional-changelog"
@@ -154,6 +142,17 @@
     "undici": "^8.0.0",
     "@typescript-eslint/eslint-plugin": {
       "typescript": "npm:@typescript/typescript6@^6.0.2"
+    },
+    "contentful-migration": {
+      "uuid": "^11.1.1"
+    },
+    "contentful-import": {
+      "contentful-batch-libs": {
+        "uuid": "^11.1.1"
+      }
+    },
+    "talkback": {
+      "uuid": "^11.1.1"
     }
   },
   "pkg": {
@@ -210,6 +209,7 @@
       ],
       "@semantic-release/release-notes-generator",
       "@semantic-release/npm",
+      "./script/prepare-versioned-release.js",
       [
         "@semantic-release/github",
         {

@@ -7,6 +7,7 @@ const {
 } = require('../../../../../lib/utils/contentful-clients')
 
 jest.mock('../../../../../lib/context')
+jest.mock('../../../../../lib/utils/log')
 jest.mock('../../../../../lib/utils/contentful-clients')
 
 const environmentData = {
@@ -80,4 +81,69 @@ test('create new environment with id and name and source', async () => {
     name: 'test'
   })
   expect(createEnvironmentWithIdStub.mock.calls[0][2]).toEqual('srcEnv')
+})
+
+describe('--await-processing', () => {
+  const logging = jest.requireMock('../../../../../lib/utils/log')
+  const delay = jest.spyOn(require('bluebird'), 'delay')
+  const getEnvironment = jest.fn()
+  const statusOf = id => ({ sys: { status: { sys: { id } } } })
+
+  beforeEach(() => {
+    jest.clearAllMocks()
+    delay.mockResolvedValue()
+    createManagementClient.mockResolvedValue({
+      getSpace: async () => ({
+        createEnvironmentWithId: createEnvironmentWithIdStub,
+        getEnvironment
+      })
+    })
+  })
+
+  const run = processingTimeout =>
+    environmentCreate({
+      ...defaults,
+      awaitProcessing: true,
+      processingTimeout
+    })
+
+  test('polls until the environment is ready', async () => {
+    getEnvironment
+      .mockResolvedValueOnce(statusOf('queued'))
+      .mockResolvedValue(statusOf('ready'))
+
+    await run(5)
+
+    expect(getEnvironment).toHaveBeenCalledWith('environmentId')
+    expect(delay).toHaveBeenCalledWith(3000)
+    expect(delay).toHaveBeenCalledTimes(1)
+    expect(logging.log).toHaveBeenCalledWith('Waiting for processing...')
+    expect(logging.success).toHaveBeenCalledWith(
+      'Successfully processed new environment environment name (environmentId)'
+    )
+    expect(logging.log).not.toHaveBeenCalledWith(
+      expect.stringContaining('awaiting processing time is over')
+    )
+  })
+
+  test('reports a failed environment', async () => {
+    getEnvironment.mockResolvedValue(statusOf('failed'))
+
+    await run(5)
+
+    expect(logging.error).toHaveBeenCalledWith('Environment creation failed')
+    expect(delay).not.toHaveBeenCalled()
+  })
+
+  test('gives up after the timeout', async () => {
+    getEnvironment.mockResolvedValue(statusOf('queued'))
+
+    // 0.1 min = 6000ms = 2 tries of 3000ms
+    await run(0.1)
+
+    expect(delay).toHaveBeenCalledTimes(2)
+    expect(logging.log).toHaveBeenCalledWith(
+      'The environment is not ready and the awaiting processing time is over'
+    )
+  })
 })

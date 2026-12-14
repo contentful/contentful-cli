@@ -106,3 +106,51 @@ describe('prompt with a real readline', () => {
     expect(process.listenerCount('exit')).toBe(before)
   })
 })
+
+describe('prompt with a stubbed inquirer ui', () => {
+  const { EventEmitter } = require('events')
+
+  function stubPrompt(pending, close = jest.fn()) {
+    const ui = { close, rl: new EventEmitter(), onForceClose: jest.fn() }
+    pending.ui = ui
+    prompt.mockReturnValue(pending)
+    return ui
+  }
+
+  test('returns the inquirer promise as is when there is no ui', async () => {
+    const pending = Promise.resolve({ ready: true })
+    prompt.mockReturnValue(pending)
+    expect(promptHelper([])).toBe(pending)
+  })
+
+  test('forwards a rejection from inquirer', async () => {
+    const failure = new Error('prompt failed')
+    stubPrompt(Promise.reject(failure))
+    await expect(promptHelper([])).rejects.toBe(failure)
+  })
+
+  test('swallows ERR_USE_AFTER_CLOSE when closing the ui', () => {
+    const closed = Object.assign(new Error('closed'), {
+      code: 'ERR_USE_AFTER_CLOSE'
+    })
+    const ui = stubPrompt(
+      new Promise(jest.fn()),
+      jest.fn(() => {
+        throw closed
+      })
+    )
+    promptHelper([])
+    expect(() => ui.close()).not.toThrow()
+  })
+
+  test('rethrows other errors when closing the ui', () => {
+    const ui = stubPrompt(
+      new Promise(jest.fn()),
+      jest.fn(() => {
+        throw new Error('other')
+      })
+    )
+    promptHelper([])
+    expect(() => ui.close()).toThrow('other')
+  })
+})
