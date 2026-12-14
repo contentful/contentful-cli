@@ -1,5 +1,5 @@
 const { readdirSync } = require('fs')
-const { join } = require('path')
+const { join, sep } = require('path')
 const yargs = require('yargs')
 
 // Snapshots each command's help output, so a change to any option, alias or
@@ -39,7 +39,13 @@ function helpFor(mod) {
 
 test.each(
   commandModules(cmdsDir)
-    .map(path => [path.slice(cmdsDir.length + 1), require(path)])
+    .map(path => [
+      path
+        .slice(cmdsDir.length + 1)
+        .split(sep)
+        .join('/'),
+      require(path)
+    ])
     .filter(([, mod]) => mod.command)
 )('%s help', async (file, mod) => {
   expect({
