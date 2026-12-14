@@ -28,6 +28,10 @@ afterAll(() => {
 })
 
 afterEach(() => {
+  // sec-check reports failure through process.exitCode, never process.exit (LNT-001)
+  expect(exitStub).not.toHaveBeenCalled()
+  // a leaked exit code would make the Jest process itself exit 1
+  process.exitCode = undefined
   jest.clearAllMocks()
   exitStub.mockClear()
 })
@@ -84,7 +88,7 @@ test('sec-check success with owner role', async () => {
   })
   expect(createPlainClient).toHaveBeenCalledTimes(1)
   expect(rawGet).toHaveBeenCalled()
-  expect(exitStub).not.toHaveBeenCalled()
+  expect(process.exitCode).toBeUndefined()
 })
 
 test('sec-check success with admin role', async () => {
@@ -94,7 +98,7 @@ test('sec-check success with admin role', async () => {
     header: undefined,
     'organization-id': ORG_ID
   })
-  expect(exitStub).not.toHaveBeenCalled()
+  expect(process.exitCode).toBeUndefined()
 })
 
 test('sec-check insufficient role', async () => {
@@ -104,7 +108,7 @@ test('sec-check insufficient role', async () => {
     header: undefined,
     'organization-id': ORG_ID
   })
-  expect(exitStub).toHaveBeenCalledWith(1)
+  expect(process.exitCode).toBe(1)
 })
 
 test('sec-check missing management token', async () => {
@@ -113,7 +117,7 @@ test('sec-check missing management token', async () => {
     header: undefined,
     'organization-id': ORG_ID
   })
-  expect(exitStub).toHaveBeenCalledWith(1)
+  expect(process.exitCode).toBe(1)
 })
 
 test('sec-check missing user id response', async () => {
@@ -129,7 +133,7 @@ test('sec-check missing user id response', async () => {
     header: undefined,
     'organization-id': ORG_ID
   })
-  expect(exitStub).toHaveBeenCalledWith(1)
+  expect(process.exitCode).toBe(1)
 })
 
 // Extended coverage tests
@@ -188,7 +192,7 @@ test('management-token arg overrides context token', async () => {
     'organization-id': ORG_ID,
     'management-token': 'overrideToken'
   })
-  expect(exitStub).not.toHaveBeenCalled()
+  expect(process.exitCode).toBeUndefined()
 })
 
 test('skips sso_enforced when sso_enabled dependency fails', async () => {
@@ -241,7 +245,7 @@ test('active_tokens_with_long_expiry fails with offending long-expiry tokens pre
   const json = JSON.parse(fs.readFileSync(outPath, 'utf8'))
   expect(json.active_tokens_with_long_expiry.pass).toBe(false)
   expect(json.active_tokens_with_long_expiry.data.offendingCount).toBe(2)
-  expect(exitStub).not.toHaveBeenCalled()
+  expect(process.exitCode).toBeUndefined()
 })
 
 describe('sec-check edge cases', () => {
@@ -301,7 +305,7 @@ describe('sec-check edge cases', () => {
       context: { managementToken: 'token' },
       'organization-id': ORG_ID
     })
-    expect(exitStub).toHaveBeenCalledWith(1)
+    expect(process.exitCode).toBe(1)
   })
 
   test('reads unwrapped user and falls back to the first membership', async () => {
@@ -323,7 +327,7 @@ describe('sec-check edge cases', () => {
     )
     const json = JSON.parse(writeFileSpy.mock.calls[0][1])
     expect(json.permission_check.pass).toBe(true)
-    expect(exitStub).not.toHaveBeenCalled()
+    expect(process.exitCode).toBeUndefined()
   })
 
   test('exits when the user has no membership', async () => {
@@ -335,7 +339,7 @@ describe('sec-check edge cases', () => {
       context: { managementToken: 'token' },
       'organization-id': ORG_ID
     })
-    expect(exitStub).toHaveBeenCalledWith(1)
+    expect(process.exitCode).toBe(1)
   })
 
   test('exits when memberships cannot be fetched', async () => {
@@ -350,7 +354,7 @@ describe('sec-check edge cases', () => {
     })
     const json = JSON.parse(writeFileSpy.mock.calls[0][1])
     expect(json.permission_check.pass).toBe(false)
-    expect(exitStub).toHaveBeenCalledWith(1)
+    expect(process.exitCode).toBe(1)
   })
 
   function loadWithChecks(checks) {
@@ -395,7 +399,7 @@ describe('sec-check edge cases', () => {
       context: { managementToken: 'token' },
       'organization-id': ORG_ID
     })
-    expect(exitStub).toHaveBeenCalledWith(1)
+    expect(process.exitCode).toBe(1)
   })
 
   test('records object results, errors and missing data for each check', async () => {
@@ -448,7 +452,7 @@ describe('sec-check edge cases', () => {
     expect(table).toContain('{"mfaDisabledCount":0}')
     expect(table).toContain('{"error":true}')
     expect(table).toContain('…')
-    expect(exitStub).not.toHaveBeenCalled()
+    expect(process.exitCode).toBeUndefined()
   })
 
   test('does not write a results file for a non-string, non-flag output option', async () => {
@@ -461,5 +465,74 @@ describe('sec-check edge cases', () => {
     expect(rawGet).toHaveBeenCalled()
     expect(mkdirSpy).not.toHaveBeenCalled()
     expect(writeFileSpy).not.toHaveBeenCalled()
+  })
+})
+
+describe('sec-check exit code', () => {
+  const secCheck = require('../../../../lib/cmds/organization_cmds/sec-check')
+  const logUtils = require('../../../../lib/utils/log')
+  const logFns = ['log', 'logError', 'error', 'warning'].map(n => logUtils[n])
+  const isTable = args =>
+    typeof args[0] === 'string' && args[0].includes('Check ID')
+  const failingArgv = () => ({
+    context: { managementToken: 'token' },
+    'organization-id': ORG_ID
+  })
+
+  afterEach(() => logFns.forEach(fn => fn.mockReset()))
+
+  test('exit code is the last step', async () => {
+    mockClient('user123', 'member')
+    let late = false
+    let exitCodeAtTable = 'table not logged'
+    logUtils.log.mockImplementation((...args) => {
+      if (!isTable(args)) return
+      exitCodeAtTable = process.exitCode
+      // fires on the next turn of the event loop: if it runs before securityCheck
+      // resolves, something after the table waited on a timer or I/O
+      setImmediate(() => {
+        late = true
+      })
+    })
+
+    await securityCheck(failingArgv())
+
+    const calls = logUtils.log.mock.calls
+    expect(isTable(calls[calls.length - 1])).toBe(true)
+    expect(exitCodeAtTable).toBeUndefined()
+    expect(process.exitCode).toBe(1)
+    expect(late).toBe(false)
+  })
+
+  test('nothing else is printed with the table', async () => {
+    mockClient('user123', 'member')
+    const events = []
+    const record = name => () => {
+      events.push(name)
+      return true
+    }
+    logUtils.log.mockImplementation((...args) =>
+      events.push(isTable(args) ? 'table' : 'log')
+    )
+    logUtils.logError.mockImplementation(record('logError'))
+    logUtils.error.mockImplementation(record('error'))
+    logUtils.warning.mockImplementation(record('warning'))
+    const spies = [
+      jest.spyOn(process.stdout, 'write').mockImplementation(record('stdout')),
+      jest.spyOn(process.stderr, 'write').mockImplementation(record('stderr')),
+      jest.spyOn(console, 'error').mockImplementation(record('console.error'))
+    ]
+
+    try {
+      // the real handler, wrapped in handleAsyncError
+      await secCheck.handler(failingArgv())
+    } finally {
+      spies.forEach(spy => spy.mockRestore())
+    }
+
+    expect(events).toContain('table')
+    expect(events.slice(events.indexOf('table') + 1)).toEqual([])
+    expect(logUtils.logError).not.toHaveBeenCalled()
+    expect(process.exitCode).toBe(1)
   })
 })
