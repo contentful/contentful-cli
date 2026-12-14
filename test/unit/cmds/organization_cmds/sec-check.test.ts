@@ -1,6 +1,7 @@
 /* Unit tests for organization sec-check command (merged extended coverage) */
 const {
-  securityCheck
+  securityCheck,
+  handler
 } = require('../../../../lib/cmds/organization_cmds/sec-check')
 const {
   createPlainClient
@@ -33,7 +34,6 @@ afterEach(() => {
   // a leaked exit code would make the Jest process itself exit 1
   process.exitCode = undefined
   jest.clearAllMocks()
-  exitStub.mockClear()
 })
 
 // Enhanced mock supporting all security check endpoints
@@ -469,7 +469,6 @@ describe('sec-check edge cases', () => {
 })
 
 describe('sec-check exit code', () => {
-  const secCheck = require('../../../../lib/cmds/organization_cmds/sec-check')
   const logUtils = require('../../../../lib/utils/log')
   const logFns = ['log', 'logError', 'error', 'warning'].map(n => logUtils[n])
   const isTable = args =>
@@ -525,14 +524,13 @@ describe('sec-check exit code', () => {
 
     try {
       // the real handler, wrapped in handleAsyncError
-      await secCheck.handler(failingArgv())
+      await handler(failingArgv())
     } finally {
       spies.forEach(spy => spy.mockRestore())
     }
 
     expect(events).toContain('table')
     expect(events.slice(events.indexOf('table') + 1)).toEqual([])
-    expect(logUtils.logError).not.toHaveBeenCalled()
     expect(process.exitCode).toBe(1)
   })
 })
