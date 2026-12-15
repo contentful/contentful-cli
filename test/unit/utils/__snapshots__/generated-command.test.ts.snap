@@ -1,0 +1,185 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`the experience commands create help 1`] = `
+"Usage: contentful experience create [options]
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --body                    The request body, as JSON                                       [string]
+  --body-file               A file with the request body, as JSON                           [string]
+  --space-id, -s            Space id                                                        [string]
+  --environment-id, -e      Environment ID you want to interact with. Defaults to the current active
+                            environment.                                                    [string]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+Calls POST /spaces/{spaceId}/environments/{environmentId}/experiences.
+Generated from
+https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json
+(sha256 89b7805e7b70, fetched 2026-11-26).
+Copyright YYYY Contentful"
+`;
+
+exports[`the experience commands delete help 1`] = `
+"Usage: contentful experience delete <id> [options]
+
+Positionals:
+  id  The id path parameter.                                                     [string] [required]
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --yes                     Skip the confirmation prompt                                   [boolean]
+  --space-id, -s            Space id                                                        [string]
+  --environment-id, -e      Environment ID you want to interact with. Defaults to the current active
+                            environment.                                                    [string]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+Calls DELETE /spaces/{spaceId}/environments/{environmentId}/experiences/{id}.
+Generated from
+https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json
+(sha256 89b7805e7b70, fetched 2026-11-26).
+Copyright YYYY Contentful"
+`;
+
+exports[`the experience commands get help 1`] = `
+"Usage: contentful experience get <id> [options]
+
+Positionals:
+  id  The id path parameter.                                                     [string] [required]
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --space-id, -s            Space id                                                        [string]
+  --environment-id, -e      Environment ID you want to interact with. Defaults to the current active
+                            environment.                                                    [string]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+Calls GET /spaces/{spaceId}/environments/{environmentId}/experiences/{id}.
+Generated from
+https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json
+(sha256 89b7805e7b70, fetched 2026-11-26).
+Copyright YYYY Contentful"
+`;
+
+exports[`the experience commands list help 1`] = `
+"Usage: contentful experience list [options]
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --order                   The order query parameter.                                      [string]
+  --page-next               The pageNext query parameter.                                   [string]
+  --page-prev               The pagePrev query parameter.                                   [string]
+  --limit                   The limit query parameter.                                      [number]
+  --name                    The name query parameter.                                       [string]
+  --filter                  An extra query parameter as key=value, such as sys.id[in]=a,b. Repeat it
+                            for more.                                                       [string]
+  --space-id, -s            Space id                                                        [string]
+  --environment-id, -e      Environment ID you want to interact with. Defaults to the current active
+                            environment.                                                    [string]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+Calls GET /spaces/{spaceId}/environments/{environmentId}/experiences.
+Generated from
+https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json
+(sha256 89b7805e7b70, fetched 2026-11-26).
+Copyright YYYY Contentful"
+`;
+
+exports[`the experience commands publish help 1`] = `
+"Usage: contentful experience publish <id> [options]
+
+Positionals:
+  id  The id path parameter.                                                     [string] [required]
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --body                    The request body, as JSON                                       [string]
+  --body-file               A file with the request body, as JSON                           [string]
+  --space-id, -s            Space id                                                        [string]
+  --environment-id, -e      Environment ID you want to interact with. Defaults to the current active
+                            environment.                                                    [string]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+Calls PUT /spaces/{spaceId}/environments/{environmentId}/experiences/{id}/published.
+Generated from
+https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json
+(sha256 89b7805e7b70, fetched 2026-11-26).
+Copyright YYYY Contentful"
+`;
+
+exports[`the experience commands references help 1`] = `
+"Usage: contentful experience references <id> [options]
+
+Positionals:
+  id  The id path parameter.                                                     [string] [required]
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --space-id, -s            Space id                                                        [string]
+  --environment-id, -e      Environment ID you want to interact with. Defaults to the current active
+                            environment.                                                    [string]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+Calls GET /spaces/{spaceId}/environments/{environmentId}/experiences/{id}/references.
+Generated from
+https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json
+(sha256 89b7805e7b70, fetched 2026-11-26).
+Copyright YYYY Contentful"
+`;
+
+exports[`the experience commands unpublish help 1`] = `
+"Usage: contentful experience unpublish <id> [options]
+
+Positionals:
+  id  The id path parameter.                                                     [string] [required]
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --space-id, -s            Space id                                                        [string]
+  --environment-id, -e      Environment ID you want to interact with. Defaults to the current active
+                            environment.                                                    [string]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+Calls DELETE /spaces/{spaceId}/environments/{environmentId}/experiences/{id}/published.
+Generated from
+https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json
+(sha256 89b7805e7b70, fetched 2026-11-26).
+Copyright YYYY Contentful"
+`;
+
+exports[`the experience commands update help 1`] = `
+"Usage: contentful experience update <id> [options]
+
+Positionals:
+  id  The id path parameter.                                                     [string] [required]
+
+Options:
+  --help                    Show help                                                      [boolean]
+  --version                 Show version number                                            [boolean]
+  --body                    The request body, as JSON                                       [string]
+  --body-file               A file with the request body, as JSON                           [string]
+  --space-id, -s            Space id                                                        [string]
+  --environment-id, -e      Environment ID you want to interact with. Defaults to the current active
+                            environment.                                                    [string]
+  --management-token, --mt  Contentful management API token                                 [string]
+  --header, -H              Pass an additional HTTP Header                                  [string]
+
+Calls PUT /spaces/{spaceId}/environments/{environmentId}/experiences/{id}.
+Generated from
+https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json
+(sha256 89b7805e7b70, fetched 2026-11-26).
+Copyright YYYY Contentful"
+`;
