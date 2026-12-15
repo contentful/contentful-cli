@@ -239,7 +239,8 @@
       "$root$": true,
       "husky": true,
       "inquirer-select-directory>inquirer>external-editor>spawn-sync": true,
-      "@yao-pkg/pkg>esbuild": true
+      "@yao-pkg/pkg>esbuild": true,
+      "babel-jest>@jest/transform>jest-haste-map>@parcel/watcher": false
     }
   }
 }
