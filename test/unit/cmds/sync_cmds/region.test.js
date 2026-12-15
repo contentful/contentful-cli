@@ -2,7 +2,10 @@ const fs = require('fs')
 const path = require('path')
 const runContentfulExport = require('contentful-export')
 const runContentfulImport = require('contentful-import')
-const { version } = require('../../../../package.json')
+
+jest.mock('../../../../lib/utils/user-agent', () => ({
+  getApplicationHeader: jest.fn().mockResolvedValue('test-application')
+}))
 
 jest.mock('fs')
 jest.mock('path')
@@ -65,7 +68,7 @@ describe('migrateRegion', () => {
         managementToken: 'sourceToken',
         host: 'api.eu.contentful.com',
         useVerboseRenderer: false,
-        managementApplication: `contentful.cli/${version}`,
+        managementApplication: 'test-application',
         managementFeature: 'migrate-region'
       })
     )
@@ -77,7 +80,7 @@ describe('migrateRegion', () => {
         managementToken: 'targetToken',
         host: 'api.contentful.com',
         useVerboseRenderer: false,
-        managementApplication: `contentful.cli/${version}`,
+        managementApplication: 'test-application',
         managementFeature: 'migrate-region'
       })
     )

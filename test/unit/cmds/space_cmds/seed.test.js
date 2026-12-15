@@ -11,6 +11,10 @@ const { getLatestGitHubRelease } = require('../../../../lib/utils/github')
 const { log, success } = require('../../../../lib/utils/log')
 const spaceImport = require('contentful-import')
 
+jest.mock('../../../../lib/utils/user-agent', () => ({
+  getApplicationHeader: jest.fn().mockResolvedValue('test-application')
+}))
+
 jest.mock('../../../../lib/utils/actions')
 jest.mock('../../../../lib/utils/contentful-clients')
 jest.mock('../../../../lib/utils/fs')
@@ -63,7 +67,8 @@ test('downloads the template and imports it without asking when --yes is passed'
     spaceId: 'spaceId',
     host: 'api.contentful.com',
     managementToken: 'token',
-    managementFeature: 'space-seed'
+    managementFeature: 'space-seed',
+    managementApplication: 'test-application'
   })
   expect(success.mock.calls[0][0]).toContain('Content model was applied')
 })

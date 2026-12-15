@@ -5,9 +5,10 @@ import {
 import { createClient } from 'contentful-management'
 import { getContext } from '../../../lib/context'
 import { agentFromProxy } from '../../../lib/utils/proxy'
-import { version } from '../../../package.json'
+import { getApplicationHeader } from '../../../lib/utils/user-agent'
 
 jest.mock('contentful-management', () => ({ createClient: jest.fn() }))
+jest.mock('../../../lib/utils/user-agent')
 jest.mock('../../../lib/context')
 jest.mock('../../../lib/utils/proxy')
 
@@ -16,10 +17,11 @@ const mockedGetContext = getContext as jest.Mock
 const mockedAgentFromProxy = agentFromProxy as jest.Mock
 const httpsAgent = { agent: true }
 const proxy = { host: 'proxy.local', port: 8080 }
-const application = `contentful.cli/${version}`
+const application = 'test-application'
 
 let logSpy: jest.SpyInstance
 beforeEach(() => {
+  jest.mocked(getApplicationHeader).mockResolvedValue(application)
   mockedAgentFromProxy.mockReturnValue({ httpsAgent })
   logSpy = jest.spyOn(console, 'log').mockImplementation(() => undefined)
 })
@@ -30,15 +32,22 @@ afterEach(() => {
 
 describe('contentful-client', () => {
   test.each([
-    ['management client', createManagementClient],
-    ['plain client', createPlainClient]
+    ['management', createManagementClient],
+    ['plain', createPlainClient]
   ])(
-    'sets the exact application version for a %s',
+    'passes the application header to the %s client',
     async (_, createClientFactory) => {
       mockedGetContext.mockResolvedValue({})
-      await createClientFactory({ accessToken: 'accessToken' })
+
+      await createClientFactory({
+        accessToken: 'accessToken',
+        feature: 'test'
+      })
+
       expect(mockedCreateClient).toHaveBeenCalledTimes(1)
-      expect(mockedCreateClient.mock.calls[0][0].application).toBe(application)
+      expect(mockedCreateClient.mock.calls[0][0]).toEqual(
+        expect.objectContaining({ application, feature: 'test' })
+      )
     }
   )
 })

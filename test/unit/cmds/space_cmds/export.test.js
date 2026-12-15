@@ -1,8 +1,11 @@
 const { exportSpace } = require('../../../../lib/cmds/space_cmds/export')
 
-const { version } = require('../../../../package.json')
 const { getContext } = require('../../../../lib/context')
 const contentfulExport = require('contentful-export')
+
+jest.mock('../../../../lib/utils/user-agent', () => ({
+  getApplicationHeader: jest.fn().mockResolvedValue('test-application')
+}))
 
 jest.mock('../../../../lib/context')
 jest.mock('contentful-export', () => jest.fn())
@@ -31,12 +34,12 @@ test('it should pass all args to contentful-export', async () => {
     maxAllowedLimit: 1000,
     saveFile: true,
     useVerboseRenderer: false,
-    managementApplication: `contentful.cli/${version}`,
     managementFeature: 'space-export'
   }
   await exportSpace(stubArgv)
   const result = {
     ...stubArgv,
+    managementApplication: 'test-application',
     environmentId: 'master',
     managementToken: 'managementToken',
     spaceId: 'spaceId',

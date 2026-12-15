@@ -1,6 +1,13 @@
 const { readdirSync } = require('fs')
 const { join } = require('path')
 
+// Command discovery must not calculate request headers.
+jest.mock('../../../lib/utils/user-agent', () => ({
+  getApplicationHeader: jest.fn(() => {
+    throw new Error('application header calculated at startup')
+  })
+}))
+
 // yargs commandDir requires every command module on each run, so these
 // must only be loaded inside handlers
 jest.mock('inquirer', () => {
