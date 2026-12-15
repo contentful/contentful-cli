@@ -13,6 +13,7 @@ import {
   registerGroup
 } from '../../../lib/utils/generated-command'
 import { log, logError, success } from '../../../lib/utils/log'
+import { slimSpec, writeSlim } from '../../../script/slim-spec'
 
 jest.mock('../../../lib/utils/actions')
 jest.mock('../../../lib/utils/contentful-clients')
@@ -140,8 +141,16 @@ function helpFor(group: GeneratedGroup, name: string): Promise<string> {
       .parse(
         [group.name, name, '--help'],
         (_: Error, __: unknown, output: string) =>
-          // lib/utils/copyright.ts uses the current year
-          resolve(output.replace(/Copyright \d{4}/, 'Copyright YYYY'))
+          // lib/utils/copyright.ts uses the current year, and
+          // script/generate-commands --update changes the pinned spec's sha and date
+          resolve(
+            output
+              .replace(/Copyright \d{4}/, 'Copyright YYYY')
+              .replace(
+                /sha256 [0-9a-f]{12}, fetched \d{4}-\d{2}-\d{2}/,
+                'sha256 PIN, fetched DATE'
+              )
+          )
       )
   })
 }
@@ -355,4 +364,81 @@ test('the generated files match the pinned spec', () => {
     cwd: resolve(__dirname, '../../..'),
     stdio: 'pipe'
   })
+})
+
+test('the pinned copy of a spec resolves references, cuts cycles, keeps the 2xx response and opens a big schema', () => {
+  const json = (schema: object) => ({ 'application/json': { schema } })
+  const spec = {
+    openapi: '3.1.0',
+    info: { title: 'Widgets', version: '1' },
+    paths: {
+      '/widgets/{id}': {
+        parameters: [{ $ref: '#/components/parameters/Id' }],
+        put: {
+          operationId: 'putWidget',
+          summary: 'Update a widget',
+          tags: ['widgets'],
+          requestBody: {
+            required: true,
+            content: json({ $ref: '#/components/schemas/Node' })
+          },
+          responses: {
+            404: { description: 'Missing' },
+            200: {
+              description: 'Updated',
+              content: json({ $ref: '#/components/schemas/Big' })
+            }
+          }
+        }
+      }
+    },
+    components: {
+      parameters: {
+        Id: {
+          name: 'id',
+          in: 'path',
+          required: true,
+          schema: { type: 'string' }
+        }
+      },
+      schemas: {
+        Node: {
+          type: 'object',
+          properties: { child: { $ref: '#/components/schemas/Node' } }
+        },
+        Big: { type: 'object', description: 'x'.repeat(200) }
+      }
+    }
+  }
+  const { slim, oversize, cycles } = slimSpec(spec, 100)
+  expect(cycles).toBe(1)
+  expect(oversize).toEqual(['putWidget response (234 bytes)'])
+  expect(slim.paths['/widgets/{id}']).toEqual({
+    put: {
+      operationId: 'putWidget',
+      summary: 'Update a widget',
+      tags: ['widgets'],
+      parameters: [
+        { name: 'id', in: 'path', required: true, schema: { type: 'string' } }
+      ],
+      requestBody: {
+        required: true,
+        content: json({ type: 'object', properties: { child: {} } })
+      },
+      responses: {
+        200: {
+          description: 'Updated',
+          content: json({
+            type: 'object',
+            additionalProperties: {},
+            'x-ctfl-oversize': 234
+          })
+        }
+      }
+    }
+  })
+  // One path on each line, and the text reads back as the same document.
+  const text = writeSlim(slim)
+  expect(text.split('\n')).toHaveLength(4)
+  expect(JSON.parse(text)).toEqual(slim)
 })

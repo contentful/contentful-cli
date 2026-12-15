@@ -3,21 +3,30 @@
 //
 // Generates commands from the pinned OpenAPI specs in specs/.
 //
-//   script/generate-commands          write the generated files
-//   script/generate-commands --check  exit 1 if they are out of date
+//   script/generate-commands           write the generated files
+//   script/generate-commands --check   exit 1 if they are out of date
+//   script/generate-commands --update  fetch the specs again, then write the files
 //
 // A generated command is data: its method, path, parameters and body. One
 // runtime, lib/utils/generated-command.ts, turns that data into yargs commands
 // and calls the API through createPlainClient. The group's page under docs/
 // comes from the same data. To add a group, add it to GROUPS.
 //
+// specs/specs.lock.json records where each spec comes from. --update fetches
+// it from there, cuts it down with script/slim-spec.js, and writes the copy
+// and the lock. The date in the lock changes only when the spec does.
+//
 
 const crypto = require('crypto')
 const fs = require('fs')
 const path = require('path')
 const prettier = require('prettier')
+const { slimSpec, writeSlim } = require('./slim-spec')
 
 const root = path.resolve(__dirname, '..')
+// A schema bigger than this, once its references are resolved, is pinned as
+// an open object. The commands take any JSON body, so they don't need it.
+const CAP = 16 * 1024
 
 const GROUPS = [
   {
@@ -56,6 +65,7 @@ const BANNER = `// ${NOTE}`
 const METHODS = ['get', 'post', 'put', 'patch', 'delete']
 
 const read = file => fs.readFileSync(path.join(root, file), 'utf8')
+const sha = text => crypto.createHash('sha256').update(text).digest('hex')
 const kebab = text =>
   text
     .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
@@ -234,8 +244,7 @@ function generate() {
   for (const group of GROUPS) {
     const pinned = lock.find(entry => entry.name === group.spec)
     const text = read(`specs/${group.spec}.json`)
-    const sha256 = crypto.createHash('sha256').update(text).digest('hex')
-    if (!pinned || pinned.slimSha256 !== sha256) {
+    if (!pinned || pinned.slimSha256 !== sha(text)) {
       throw new Error(
         `specs/${group.spec}.json does not match specs/specs.lock.json.`
       )
@@ -303,9 +312,53 @@ function generate() {
   return files
 }
 
+// Fetches each spec again from its source in the lock, and writes the cut-down
+// copy and the lock.
+async function update() {
+  const lock = JSON.parse(read('specs/specs.lock.json'))
+  const next = []
+  for (const entry of lock) {
+    const response = await fetch(entry.source)
+    if (!response.ok) {
+      throw new Error(`${entry.source} gave HTTP ${response.status}.`)
+    }
+    const text = await response.text()
+    const { slim, oversize, cycles } = slimSpec(JSON.parse(text), CAP)
+    const out = writeSlim(slim)
+    const changed = sha(text) !== entry.sha256
+    fs.writeFileSync(path.join(root, `specs/${entry.name}.json`), out)
+    next.push({
+      ...entry,
+      sha256: sha(text),
+      bytes: text.length,
+      slimBytes: out.length,
+      operations: Object.values(slim.paths).reduce(
+        (count, item) => count + Object.keys(item).length,
+        0
+      ),
+      oversizeSchemas: oversize.length,
+      cyclesCut: cycles,
+      fetchedAt: changed
+        ? new Date().toISOString().slice(0, 10)
+        : entry.fetchedAt,
+      slimSha256: sha(out)
+    })
+    console.log(
+      `${entry.name}: ${changed ? 'updated' : 'unchanged'}, sha256 ${sha(
+        text
+      ).slice(0, 12)}`
+    )
+  }
+  fs.writeFileSync(
+    path.join(root, 'specs/specs.lock.json'),
+    `${JSON.stringify(next, null, 2)}\n`
+  )
+}
+
 module.exports = { generate }
 
-if (require.main === module) {
+async function main() {
+  if (process.argv.includes('--update')) await update()
   const check = process.argv.includes('--check')
   const files = generate()
   const stale = [...files].filter(([file, text]) => {
@@ -322,4 +375,11 @@ if (require.main === module) {
     fs.writeFileSync(path.join(root, file), text)
   }
   console.log(`${files.size} generated files, ${stale.length} written.`)
+}
+
+if (require.main === module) {
+  main().catch(error => {
+    console.error(error.message)
+    process.exit(1)
+  })
 }

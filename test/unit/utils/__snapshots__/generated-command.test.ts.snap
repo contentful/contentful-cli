@@ -17,7 +17,7 @@ Options:
 Calls POST /spaces/{spaceId}/environments/{environmentId}/experiences.
 Generated from
 https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json
-(sha256 89b7805e7b70, fetched 2026-11-26).
+(sha256 PIN, fetched DATE).
 Copyright YYYY Contentful"
 `;
 
@@ -40,7 +40,7 @@ Options:
 Calls DELETE /spaces/{spaceId}/environments/{environmentId}/experiences/{id}.
 Generated from
 https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json
-(sha256 89b7805e7b70, fetched 2026-11-26).
+(sha256 PIN, fetched DATE).
 Copyright YYYY Contentful"
 `;
 
@@ -62,7 +62,7 @@ Options:
 Calls GET /spaces/{spaceId}/environments/{environmentId}/experiences/{id}.
 Generated from
 https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json
-(sha256 89b7805e7b70, fetched 2026-11-26).
+(sha256 PIN, fetched DATE).
 Copyright YYYY Contentful"
 `;
 
@@ -88,7 +88,7 @@ Options:
 Calls GET /spaces/{spaceId}/environments/{environmentId}/experiences.
 Generated from
 https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json
-(sha256 89b7805e7b70, fetched 2026-11-26).
+(sha256 PIN, fetched DATE).
 Copyright YYYY Contentful"
 `;
 
@@ -112,7 +112,7 @@ Options:
 Calls PUT /spaces/{spaceId}/environments/{environmentId}/experiences/{id}/published.
 Generated from
 https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json
-(sha256 89b7805e7b70, fetched 2026-11-26).
+(sha256 PIN, fetched DATE).
 Copyright YYYY Contentful"
 `;
 
@@ -134,7 +134,7 @@ Options:
 Calls GET /spaces/{spaceId}/environments/{environmentId}/experiences/{id}/references.
 Generated from
 https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json
-(sha256 89b7805e7b70, fetched 2026-11-26).
+(sha256 PIN, fetched DATE).
 Copyright YYYY Contentful"
 `;
 
@@ -156,7 +156,7 @@ Options:
 Calls DELETE /spaces/{spaceId}/environments/{environmentId}/experiences/{id}/published.
 Generated from
 https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json
-(sha256 89b7805e7b70, fetched 2026-11-26).
+(sha256 PIN, fetched DATE).
 Copyright YYYY Contentful"
 `;
 
@@ -180,6 +180,6 @@ Options:
 Calls PUT /spaces/{spaceId}/environments/{environmentId}/experiences/{id}.
 Generated from
 https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json
-(sha256 89b7805e7b70, fetched 2026-11-26).
+(sha256 PIN, fetched DATE).
 Copyright YYYY Contentful"
 `;
