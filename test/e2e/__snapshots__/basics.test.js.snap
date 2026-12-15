@@ -7,6 +7,7 @@ Usage: contentful <cmd> [args]
 Commands:
   config        Manage and list your configs
   content-type  Manage and list your space content types           [aliases: ct]
+  experience    Manage experiences
   extension     Manage and list your extensions
   feedback      Send feedback to Contentful
   init          Get started with Contentful
@@ -31,6 +32,7 @@ Usage: contentful <cmd> [args]
 Commands:
   config        Manage and list your configs
   content-type  Manage and list your space content types           [aliases: ct]
+  experience    Manage experiences
   extension     Manage and list your extensions
   feedback      Send feedback to Contentful
   init          Get started with Contentful
@@ -55,6 +57,7 @@ Usage: contentful <cmd> [args]
 Commands:
   config        Manage and list your configs
   content-type  Manage and list your space content types           [aliases: ct]
+  experience    Manage experiences
   extension     Manage and list your extensions
   feedback      Send feedback to Contentful
   init          Get started with Contentful
@@ -80,6 +83,7 @@ Usage: contentful <cmd> [args]
 Commands:
   config        Manage and list your configs
   content-type  Manage and list your space content types           [aliases: ct]
+  experience    Manage experiences
   extension     Manage and list your extensions
   feedback      Send feedback to Contentful
   init          Get started with Contentful
