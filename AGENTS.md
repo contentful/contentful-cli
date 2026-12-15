@@ -50,9 +50,13 @@ version CI uses.
 | Integration tests | `npm run test:integration` |
 | E2E tests (needs a built binary) | `npm run test:e2e` |
 
-Jest's `coverageThreshold` in `jest.config.js` enforces 74% line coverage,
-measured with Jest's default babel (istanbul) provider over `lib/**`, so
-`npm test` fails if your change drops coverage below that.
+Jest's `coverageThreshold` in `jest.config.js` enforces 100% lines, functions,
+branches and statements, measured with the babel (istanbul) provider over
+`lib/**`, so `npm test` fails if your change leaves any code uncovered. New code
+needs unit tests. Code that cannot be unit tested is the exception: exclude a
+file in `collectCoverageFrom` or mark an unreachable branch with
+`/* istanbul ignore if */` / `/* istanbul ignore next */`, and either way give a
+one-line reason next to it so the PR review can check it.
 
 ## Tests need credentials — know which ones you can run
 
@@ -108,8 +112,20 @@ existing JavaScript as a side effect of an unrelated change.
   patch, so it is not a safe "no release" type here.
 - Prettier config is `.prettierrc`; eslint extends `eslint:recommended`,
   `prettier` and `plugin:@typescript-eslint/recommended`.
-- User-facing output goes through `lib/utils/log.js` and the helpers in
-  `lib/utils/styles.js` / `lib/utils/emojis.js`, not bare `console.log`.
+- Output (LNT-002): user-facing output goes through `lib/utils/log.js` and the
+  helpers in `lib/utils/styles.js` / `lib/utils/emojis.js`, never `console`.
+  Use `log` (stdout), `warning`/`success` (stdout, styled), `error` (stderr,
+  red) or `logError`. `lib/utils/log.js` is the only file allowed to touch
+  `console`; lint fails on any other use in `lib/` and `bin/`.
+- Exit codes (LNT-001): only `handleAsyncError` in `lib/utils/async.ts` calls
+  `process.exit`. In a command, throw and let it handle the error; to fail
+  without an error message (e.g. a report that already shows what failed), set
+  `process.exitCode = 1` as the last statement. The two yargs `.fail` handlers
+  (`lib/cli.ts`, `lib/cmds/config_cmds/add.js`) are the only exceptions, behind
+  an `eslint-disable`: in yargs 13 a custom `.fail` that returns lets the command
+  handler run with arguments that failed validation.
+- Lint rules with a coded message (`LNT-xxx`) are listed in this section, so the
+  code in a lint error leads here.
 
 ## Do not
 

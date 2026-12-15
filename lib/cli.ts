@@ -1,5 +1,5 @@
 import yargs from 'yargs'
-import { log } from './utils/log'
+import { log, error } from './utils/log'
 import { copyright } from './utils/copyright'
 import { buildContext, getCommand, assertContext } from './utils/middlewares'
 const { version } = require('../package.json')
@@ -25,8 +25,9 @@ yargs
   .epilog(copyright)
   .fail(function (msg, err, yargs) {
     if (err) throw err
-    console.error(yargs.help())
-    console.error(msg)
+    error(yargs.help())
+    error(msg)
+    // eslint-disable-next-line no-restricted-syntax -- LNT-001 exception: yargs 13 runs the command handler if a custom .fail returns
     process.exit(1)
   })
   .parse(process.argv.slice(2), (_, argv, output) => {

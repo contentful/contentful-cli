@@ -225,3 +225,27 @@ test('Updates an extension with parameter definitions ', async () => {
     `${successEmoji} Successfully updated extension:\n`
   )
 })
+
+test('Does nothing when the extension lookup resolves empty', async () => {
+  fakeClient = {
+    getSpace: async () => ({
+      getEnvironment: async () => ({
+        getUiExtension: async () => null
+      })
+    })
+  }
+  createManagementClient.mockResolvedValue(fakeClient)
+
+  await updateExtensionHandler({
+    ...defaults,
+    id: '123',
+    force: true,
+    name: 'Widget',
+    src: 'https://new.url'
+  })
+
+  expect(updateStub).not.toHaveBeenCalled()
+  expect(createExtension).not.toHaveBeenCalled()
+  expect(success).not.toHaveBeenCalled()
+  expect(log).not.toHaveBeenCalled()
+})

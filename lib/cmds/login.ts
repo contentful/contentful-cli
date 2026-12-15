@@ -1,4 +1,5 @@
 import chalk from 'chalk'
+import { log } from '../utils/log'
 
 import { setContext, storeRuntimeConfig } from '../context'
 import { confirmation, prompt } from '../utils/actions'
@@ -69,9 +70,9 @@ export const login = async ({
     token = managementTokenFlag
   } else {
     if (managementToken) {
-      console.log(`You're already logged in!`)
+      log(`You're already logged in!`)
       await tokenInfo()
-      console.log(
+      log(
         `To logout, type: ${chalk.green('contentful')} ${chalk.magenta(
           'logout'
         )}\n`
@@ -79,7 +80,7 @@ export const login = async ({
       return managementToken
     }
 
-    console.log(
+    log(
       `A browser window will open where you will log in (or sign up if you don’t have an account), authorize this CLI tool and paste your ${highlightStyle(
         'CMA token'
       )} here:\n`
@@ -91,7 +92,7 @@ export const login = async ({
     )
 
     if (!confirmed) {
-      console.log(
+      log(
         chalk.red('Aborted!'),
         'please login to use Contentful CLI features!',
         `\nUsage: ${chalk.green('contentful')} ${chalk.cyan('login')}`
@@ -108,7 +109,7 @@ export const login = async ({
         wait: false
       })
     } else {
-      console.log(
+      log(
         `Unable to open your browser automatically. Please open the following URI in your browser:\n\n${pathStyle(
           oAuthURL
         )}\n\n`
@@ -137,7 +138,7 @@ export const login = async ({
 
   await storeRuntimeConfig()
 
-  console.log(`\n${chalk.green('Great!')} You've successfully logged in!`)
+  log(`\n${chalk.green('Great!')} You've successfully logged in!`)
 
   await tokenInfo()
 
