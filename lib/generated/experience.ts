@@ -4,7 +4,7 @@ import type { GeneratedGroup } from '../utils/generated-command'
 export const group: GeneratedGroup = {
   name: 'experience',
   source:
-    'https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json (sha256 89b7805e7b70, fetched 2026-11-26)',
+    'https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json (sha256 103d8eabc293, fetched 2026-12-15)',
   headers: {
     'X-Contentful-Enable-Alpha-Feature': 'new-exo-entity-types'
   },
