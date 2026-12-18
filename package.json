@@ -139,6 +139,7 @@
   },
   "overrides": {
     "tmp": ">=0.2.4",
+    "tar": "$tar",
     "undici": "^8.0.0",
     "@typescript-eslint/eslint-plugin": {
       "typescript": "npm:@typescript/typescript6@^6.0.2"
