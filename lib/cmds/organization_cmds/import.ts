@@ -7,11 +7,11 @@ import { createPlainClient } from '../../utils/contentful-clients'
 import { getHeadersFromOption } from '../../utils/headers'
 import { TaxonomyJson } from './taxonomy/taxonomy'
 import PQueue from 'p-queue'
-import {
-  displayErrorLog,
-  setupLogging,
-  writeErrorLogFile
-} from 'contentful-batch-libs/dist/logging'
+import type {
+  displayErrorLog as DisplayErrorLog,
+  setupLogging as SetupLogging,
+  writeErrorLogFile as WriteErrorLogFile
+} from 'contentful-batch-libs'
 import taxonomyImport from './taxonomy/taxonomy-import'
 import { PlainClientAPI } from 'contentful-management'
 import { readContentFile } from './utils/read-content-file'
@@ -96,6 +96,16 @@ async function importCommand(params: OrgImportParams) {
     host
   } = params
   const { managementToken } = context
+
+  const {
+    displayErrorLog,
+    setupLogging,
+    writeErrorLogFile
+  }: {
+    displayErrorLog: typeof DisplayErrorLog
+    setupLogging: typeof SetupLogging
+    writeErrorLogFile: typeof WriteErrorLogFile
+  } = require('contentful-batch-libs')
 
   const cmaClient = await createPlainClient({
     accessToken: managementToken,

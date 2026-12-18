@@ -88,7 +88,7 @@
     "cli-highlight": "^2.1.11",
     "cli-table3": "^0.6.0",
     "command-exists": "^1.2.7",
-    "contentful-batch-libs": "^12.0.2",
+    "contentful-batch-libs": "^13.0.1",
     "contentful-collection": "^0.0.4",
     "contentful-export": "^8.5.1",
     "contentful-import": "^10.6.0",
@@ -113,7 +113,7 @@
     "recast": "^0.24.0",
     "rxjs": "^7.3.0",
     "shell-escape": "^0.2.0",
-    "tar": "^8.0.2",
+    "tar": "^8.1.9",
     "to-ast": "^1.0.0",
     "tree-kill": "^1.2.2",
     "typescript": "^7.0.0",
@@ -139,6 +139,7 @@
   },
   "overrides": {
     "tmp": ">=0.2.4",
+    "tar": "$tar",
     "undici": "^8.0.0",
     "@typescript-eslint/eslint-plugin": {
       "typescript": "npm:@typescript/typescript6@^6.0.2"
@@ -239,7 +240,8 @@
       "$root$": true,
       "husky": true,
       "inquirer-select-directory>inquirer>external-editor>spawn-sync": true,
-      "@yao-pkg/pkg>esbuild": true
+      "@yao-pkg/pkg>esbuild": true,
+      "babel-jest>@jest/transform>jest-haste-map>@parcel/watcher": false
     }
   }
 }
