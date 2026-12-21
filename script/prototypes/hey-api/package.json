@@ -1,0 +1,18 @@
+{
+  "name": "contentful-cli-hey-api-prototype",
+  "private": true,
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "generate": "openapi-ts --file openapi-ts.config.mts --no-log-file",
+    "build": "npm run generate && tsc --strict --skipLibCheck --target ES2022 --module CommonJS --outDir compiled cli.cts smoke.cts",
+    "api": "node compiled/cli.cjs",
+    "test": "tsc --noEmit --strict --skipLibCheck --target ES2022 --module NodeNext openapi-ts.config.mts && npm run build && node compiled/smoke.cjs"
+  },
+  "devDependencies": {
+    "@hey-api/openapi-ts": "0.99.0",
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  }
+}

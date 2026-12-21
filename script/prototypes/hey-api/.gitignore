@@ -1,0 +1,11 @@
+/compiled/
+/cma.yaml
+/destinations-management.yaml
+/experience-public.json
+/filtered/
+/filtered-cma/
+/filtered-destinations/
+/filtered-scim/
+/filtered-user-management/
+/scim.yaml
+/user-management.yaml
