@@ -58,3 +58,11 @@ Use named flags for path parameters. Use JSON objects for `--query` and `--heade
 The 487 commands represent 481 distinct HTTP method and path pairs. Some routes appear in more than one spec, so the prototype keeps those commands in their respective API groups. This count does not establish that these specs cover the whole host or that all declared operations work live. The CLI does not try to correct spec gaps. For example, the Experience Management spec omits the required body marker and the optional version header for experience upsert. The [service route contract](https://github.com/contentful/assemblies/blob/main/libs/experiences-management-api-contract/src/experience.ts#L904) describes both. Pass the header explicitly when the API calls for it.
 
 The tests make sure that every generated command name is unique and points to a generated function. They exercise representative requests and do not contact the live API. To inspect the generated clients directly, look for `sdk.gen.ts` and `cli-metadata.gen.ts` in each `filtered*` output directory.
+
+## Likely follow-up work
+
+The goal is one command tree for `api.contentful.com`. Users do not need to know which OpenAPI file describes an operation.
+
+1. Combine the generated command lists without combining the source specs. Compare the request and response schemas for the six routes shared by CMA and User Management before choosing one command per route. Keep each operation's base path and authentication requirements, including `/scim/v2` and the SCIM token.
+2. Use short, consistent names such as `spaces list` and `spaces get --space-id …`. Generate names from the resource and operation, then use explicit overrides for exceptions. Fail generation if two distinct operations get the same name. Keep `upsert` where the API offers one create-or-update operation.
+3. Compare the combined route list with the documented API. Record missing routes and incorrect spec details, then fix the source specs where possible. Test representative reads and writes in a test space before claiming live coverage.
