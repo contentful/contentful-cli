@@ -1,16 +1,17 @@
 import organizationImport from '../../../../lib/cmds/organization_cmds/import'
 import { createPlainClient } from '../../../../lib/utils/contentful-clients'
 import { readContentFile } from '../../../../lib/cmds/organization_cmds/utils/read-content-file'
-import {
-  displayErrorLog,
-  writeErrorLogFile
-} from 'contentful-batch-libs/dist/logging'
+import { displayErrorLog, writeErrorLogFile } from 'contentful-batch-libs'
 
 jest.mock('../../../../lib/context')
 jest.mock('../../../../lib/utils/contentful-clients')
 jest.mock('../../../../lib/utils/log')
 jest.mock('../../../../lib/cmds/organization_cmds/utils/read-content-file')
-jest.mock('contentful-batch-libs/dist/logging')
+jest.mock('contentful-batch-libs', () => ({
+  ...jest.requireActual('contentful-batch-libs'),
+  displayErrorLog: jest.fn(),
+  writeErrorLogFile: jest.fn()
+}))
 
 const createTaxonomyConceptMock = (id: string, version?: number) => {
   const concept: any = {
