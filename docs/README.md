@@ -13,6 +13,7 @@ Commands:
   logout        Logout from Contentful
   organization  Manage and list your organizations (includes security checks via `sec-check`)
   space         Manage and list your spaces
+  telemetry     Manage anonymous CLI usage tracking
 
 Options:
   -h, --help     Show help                                             [boolean]
@@ -31,3 +32,4 @@ Copyright Contentful 2019-Present
 - [logout](./logout) - End CLI session
 - [organization](./organization) - Organization related commands (security & configuration checks with `sec-check`)
 - [space](./space) - Space related commands
+- [telemetry](./telemetry) - Manage anonymous CLI usage tracking

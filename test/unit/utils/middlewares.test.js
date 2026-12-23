@@ -15,6 +15,11 @@ jest.mock('../../../lib/context')
 jest.mock('../../../lib/utils/styles')
 jest.mock('../../../lib/utils/async')
 jest.mock('../../../lib/config', () => ({
+  telemetryCommands: [
+    'telemetry enable',
+    'telemetry disable',
+    'telemetry status'
+  ],
   noAuthNeeded: ['config add', 'config list', 'config remove'],
   noSpaceIdNeeded: [
     'logout',
@@ -43,6 +48,11 @@ const defaults = {
     activeEnvironmentId: 'master'
   }
 }
+
+test('telemetry controls skip project configuration', async () => {
+  expect(await buildContext({ cmd: 'telemetry status' })).toEqual({})
+  expect(getContext).not.toHaveBeenCalled()
+})
 
 test('useFlagsIfAvailable set defaults', async () => {
   const result = await buildContext({})
