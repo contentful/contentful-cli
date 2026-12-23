@@ -29,8 +29,13 @@ beforeEach(() => {
 test('uses an existing space', async () => {
   mocks.prompt.mockResolvedValueOnce({ newSpace: false })
 
-  const result = await getSpace(context)
+  const progress = jest.fn()
+  const result = await getSpace(context, progress)
 
+  expect(progress.mock.calls).toEqual([
+    ['space_select', 'started'],
+    ['space_select', 'completed']
+  ])
   expect(spaceUse).toHaveBeenCalledWith({
     context,
     successMsg: false,
@@ -45,8 +50,15 @@ test('creates a new space with example content', async () => {
     .mockResolvedValueOnce({ newSpace: true })
     .mockResolvedValueOnce({ spaceName: 'New', content: true })
 
-  const result = await getSpace(context)
+  const progress = jest.fn()
+  const result = await getSpace(context, progress)
 
+  expect(progress.mock.calls).toEqual([
+    ['space_select', 'started'],
+    ['space_select', 'completed'],
+    ['space_create', 'started'],
+    ['space_create', 'completed']
+  ])
   expect(spaceCreate).toHaveBeenCalledWith({ context, name: 'New', promptHint })
   expect(importSpace).toHaveBeenCalledWith({
     context: { ...context, activeSpaceId: 'space-id' },
@@ -79,4 +91,20 @@ test('new space questions validate the name and mention it', async () => {
   expect(contentQuestion.message({ spaceName: 'New' })).toBe(
     'Do you want to have example content in New?'
   )
+})
+
+test('keeps space creation open if sample content import fails', async () => {
+  const progress = jest.fn()
+  const error = new Error('import failed')
+  mocks.prompt
+    .mockResolvedValueOnce({ newSpace: true })
+    .mockResolvedValueOnce({ spaceName: 'New', content: true })
+  jest.mocked(importSpace).mockRejectedValueOnce(error)
+
+  await expect(getSpace(context, progress)).rejects.toBe(error)
+  expect(progress.mock.calls).toEqual([
+    ['space_select', 'started'],
+    ['space_select', 'completed'],
+    ['space_create', 'started']
+  ])
 })
