@@ -254,3 +254,19 @@ describe('assertContext with the real lib/config', () => {
     expect(handleAsyncError).not.toHaveBeenCalledWith(assertSpaceIdProvided)
   })
 })
+
+test('waits for login validation before checking the space', async () => {
+  let finishLogin
+  handleAsyncError.mockReturnValueOnce(
+    () =>
+      new Promise(resolve => {
+        finishLogin = resolve
+      })
+  )
+  const validating = assertContext({ cmd: 'space export', context: {} })
+  expect(handleAsyncError).toHaveBeenCalledWith(assertLoggedIn)
+  expect(handleAsyncError).not.toHaveBeenCalledWith(assertSpaceIdProvided)
+  finishLogin()
+  await validating
+  expect(handleAsyncError).toHaveBeenCalledWith(assertSpaceIdProvided)
+})
