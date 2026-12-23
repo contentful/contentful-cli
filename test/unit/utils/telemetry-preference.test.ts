@@ -3,6 +3,7 @@ import {
   mkdtemp,
   readFile,
   readdir,
+  rename,
   rm,
   writeFile
 } from 'node:fs/promises'
@@ -20,16 +21,21 @@ jest.mock('node:os', () => ({
 
 jest.mock('node:fs/promises', () => ({
   ...jest.requireActual('node:fs/promises'),
+  rename: jest.fn(jest.requireActual('node:fs/promises').rename),
   rm: jest.fn(jest.requireActual('node:fs/promises').rm)
 }))
 
 const originalEnv = process.env
 let home: string
+let configDir: string
 let path: string
+let previousPath: string
 
 beforeEach(async () => {
   home = await mkdtemp(join(tmpdir(), 'contentful-telemetry-'))
-  path = join(home, '.contentful-telemetry.json')
+  configDir = join(home, '.contentful', 'contentful-cli')
+  path = join(configDir, 'config.json')
+  previousPath = join(home, '.contentful-telemetry.json')
   jest.mocked(homedir).mockReturnValue(home)
   process.env = {
     ...originalEnv,
@@ -55,9 +61,11 @@ test('off and on persist under the user home across project configuration overri
   })
 
   await setTelemetryPreference(true)
-  expect(JSON.parse(await readFile(path, 'utf8'))).toEqual({ enabled: true })
+  expect(JSON.parse(await readFile(path, 'utf8'))).toEqual({
+    telemetryEnabled: true
+  })
   expect(await getTelemetrySettings()).toEqual({ writeKey: 'test-key' })
-  expect(await readdir(home)).toEqual(['.contentful-telemetry.json'])
+  expect(await readdir(configDir)).toEqual(['config.json'])
 })
 
 test('a nonempty environment override wins over an enabled preference', async () => {
@@ -82,33 +90,74 @@ test.each([undefined, '   '])(
   }
 )
 
-test.each(['null', '{"enabled":"true"}'])(
-  'stays off with an invalid preference (%s)',
+test.each(['null', '"invalid"', '[]', '{'])(
+  'stays off if the user configuration cannot be read (%s)',
   async preference => {
+    await mkdir(configDir, { recursive: true })
     await writeFile(path, preference)
     expect(await getTelemetrySettings()).toEqual({
-      reason: 'the saved preference is off'
+      reason: 'the preference could not be read'
     })
+    await expect(setTelemetryPreference(true)).rejects.toThrow()
+    expect(await readFile(path, 'utf8')).toBe(preference)
   }
 )
 
-test('stays off if the preference cannot be read', async () => {
-  await writeFile(path, '{')
+test('stays off when the configuration path is a directory', async () => {
+  await mkdir(path, { recursive: true })
   expect(await getTelemetrySettings()).toEqual({
     reason: 'the preference could not be read'
   })
+  await expect(setTelemetryPreference(true)).rejects.toMatchObject({
+    code: 'EISDIR'
+  })
+})
+
+test('treats an invalid telemetry value as off', async () => {
+  await mkdir(configDir, { recursive: true })
+  await writeFile(path, '{"telemetryEnabled":"true"}')
+  expect(await getTelemetrySettings()).toEqual({
+    reason: 'the saved preference is off'
+  })
+})
+
+test('retains a draft opt-out until the user sets a new preference', async () => {
+  await writeFile(previousPath, '{"enabled":false}')
+  await mkdir(configDir, { recursive: true })
+  await writeFile(path, '{"unrelatedPreference":"keep"}')
+
+  expect(await getTelemetrySettings()).toEqual({
+    reason: 'the saved preference is off'
+  })
+
+  await setTelemetryPreference(true)
+
+  expect(await getTelemetrySettings()).toEqual({ writeKey: 'test-key' })
+  expect(JSON.parse(await readFile(path, 'utf8'))).toEqual({
+    unrelatedPreference: 'keep',
+    telemetryEnabled: true
+  })
+  expect(await readFile(previousPath, 'utf8')).toBe('{"enabled":false}')
+})
+
+test('retains an explicit draft opt-in when the new file is absent', async () => {
+  await writeFile(previousPath, '{"enabled":true}')
+  expect(await getTelemetrySettings()).toEqual({ writeKey: 'test-key' })
+  await expect(readFile(path)).rejects.toMatchObject({ code: 'ENOENT' })
 })
 
 test('reports a failed preference write and cleans up the temporary file', async () => {
-  await mkdir(path)
-  await expect(setTelemetryPreference(true)).rejects.toThrow()
-  expect(await readdir(home)).toEqual(['.contentful-telemetry.json'])
+  await setTelemetryPreference(false)
+  jest.mocked(rename).mockRejectedValueOnce(new Error('rename failed'))
+  await expect(setTelemetryPreference(true)).rejects.toThrow('rename failed')
+  expect(await readdir(configDir)).toEqual(['config.json'])
+  expect(JSON.parse(await readFile(path, 'utf8'))).toEqual({
+    telemetryEnabled: false
+  })
 })
 
 test('preserves the write error if cleanup fails', async () => {
-  await mkdir(path)
+  jest.mocked(rename).mockRejectedValueOnce(new Error('rename failed'))
   jest.mocked(rm).mockRejectedValueOnce(new Error('cleanup failed'))
-  await expect(setTelemetryPreference(true)).rejects.not.toThrow(
-    'cleanup failed'
-  )
+  await expect(setTelemetryPreference(true)).rejects.toThrow('rename failed')
 })
