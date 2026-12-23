@@ -20,7 +20,7 @@ export async function setTelemetryPreference(enabled: boolean): Promise<void> {
   }
 }
 
-export async function getTelemetrySettings() {
+export async function getTelemetrySettings(signal?: AbortSignal) {
   if (process.env.DISABLE_ANALYTICS) {
     return { reason: 'DISABLE_ANALYTICS is set' }
   }
@@ -30,7 +30,9 @@ export async function getTelemetrySettings() {
   }
 
   try {
-    const preference = JSON.parse(await readFile(preferencePath(), 'utf8'))
+    const preference = JSON.parse(
+      await readFile(preferencePath(), { encoding: 'utf8', signal })
+    )
     return preference?.enabled === true
       ? { writeKey }
       : { reason: 'the saved preference is off' }
