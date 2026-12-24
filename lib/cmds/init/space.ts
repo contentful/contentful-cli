@@ -3,12 +3,14 @@ import { importSpace } from '../space_cmds/import'
 import { spaceUse } from '../space_cmds/use'
 import initialContent from './content.json'
 import { prompt } from '../../utils/actions'
+import type { InitProgress } from './telemetry'
 
 // init has no flags, so the space commands' flag hints don't apply here
 const promptHint = 'Run `contentful init` in an interactive terminal.'
 
 // TODO: use proper context types
-export const getSpace = async (context: any) => {
+export const getSpace = async (context: any, progress?: InitProgress) => {
+  progress?.('space_select', 'started')
   const { newSpace } = await prompt([
     {
       type: 'list',
@@ -30,6 +32,8 @@ export const getSpace = async (context: any) => {
   let space
 
   if (newSpace) {
+    progress?.('space_select', 'completed')
+    progress?.('space_create', 'started')
     const { spaceName, content } = await prompt([
       {
         type: 'input',
@@ -62,8 +66,10 @@ export const getSpace = async (context: any) => {
     } else {
       // TODO: log message about adding content model and content
     }
+    progress?.('space_create', 'completed')
   } else {
     space = await spaceUse({ context, successMsg: false, promptHint })
+    progress?.('space_select', 'completed')
   }
 
   return space
