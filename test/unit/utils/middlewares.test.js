@@ -15,6 +15,11 @@ jest.mock('../../../lib/context')
 jest.mock('../../../lib/utils/styles')
 jest.mock('../../../lib/utils/async')
 jest.mock('../../../lib/config', () => ({
+  telemetryCommands: [
+    'telemetry enable',
+    'telemetry disable',
+    'telemetry status'
+  ],
   noAuthNeeded: ['config add', 'config list', 'config remove'],
   noSpaceIdNeeded: [
     'logout',
@@ -43,6 +48,11 @@ const defaults = {
     activeEnvironmentId: 'master'
   }
 }
+
+test('telemetry controls skip project configuration', async () => {
+  expect(await buildContext({ cmd: 'telemetry status' })).toEqual({})
+  expect(getContext).not.toHaveBeenCalled()
+})
 
 test('useFlagsIfAvailable set defaults', async () => {
   const result = await buildContext({})
@@ -243,4 +253,20 @@ describe('assertContext with the real lib/config', () => {
     expect(handleAsyncError).toHaveBeenCalledWith(assertLoggedIn)
     expect(handleAsyncError).not.toHaveBeenCalledWith(assertSpaceIdProvided)
   })
+})
+
+test('waits for login validation before checking the space', async () => {
+  let finishLogin
+  handleAsyncError.mockReturnValueOnce(
+    () =>
+      new Promise(resolve => {
+        finishLogin = resolve
+      })
+  )
+  const validating = assertContext({ cmd: 'space export', context: {} })
+  expect(handleAsyncError).toHaveBeenCalledWith(assertLoggedIn)
+  expect(handleAsyncError).not.toHaveBeenCalledWith(assertSpaceIdProvided)
+  finishLogin()
+  await validating
+  expect(handleAsyncError).toHaveBeenCalledWith(assertSpaceIdProvided)
 })
