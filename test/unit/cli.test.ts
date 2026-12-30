@@ -1,4 +1,5 @@
 import { log, error } from '../../lib/utils/log'
+import { cliInvocation, startInvocation } from '../../lib/utils/telemetry'
 import {
   getCommand,
   buildContext,
@@ -8,8 +9,14 @@ import { handler as logoutHandler } from '../../lib/cmds/logout'
 const { version } = require('../../package.json')
 
 jest.mock('../../lib/utils/log')
+jest.mock('../../lib/utils/telemetry', () => ({
+  cliInvocation: Symbol('cliInvocation'),
+  startInvocation: jest.fn()
+}))
 jest.mock('../../lib/utils/middlewares', () => ({
-  getCommand: jest.fn(() => ({ cmd: 'logout' })),
+  getCommand: jest.fn(() =>
+    jest.requireActual('../../lib/utils/middlewares').getCommand()
+  ),
   buildContext: jest.fn(() => ({ context: { managementToken: 'token' } })),
   assertContext: jest.fn()
 }))
@@ -64,6 +71,7 @@ test('runs the middlewares and the handler of a valid command', () => {
       context: { managementToken: 'token' }
     })
   )
+  expect(startInvocation).toHaveBeenCalledWith('logout', undefined)
   expect(exit).not.toHaveBeenCalled()
 })
 
@@ -113,4 +121,54 @@ test('-v without a command logs the package version', () => {
 
   expect(mocks.log).toHaveBeenCalledWith(version)
   expect(exit).not.toHaveBeenCalled()
+})
+
+test('tracks the canonical name of a nested alias once', async () => {
+  runCli('config', 'ls')
+  await new Promise(resolve => setImmediate(resolve))
+  expect(startInvocation).toHaveBeenCalledTimes(1)
+  expect(startInvocation).toHaveBeenCalledWith('config list', undefined)
+})
+
+test.each([['--help'], ['--version'], ['logout', '--help'], ['nope']])(
+  'does not track parser-only input %s %s',
+  (...args) => {
+    runCli(...args)
+    expect(startInvocation).not.toHaveBeenCalled()
+  }
+)
+
+test('skips invocations without a resolved command or for telemetry controls', () => {
+  mocks.getCommand.mockReturnValueOnce({ cmd: '' })
+  runCli('logout')
+  mocks.getCommand.mockReturnValueOnce({ cmd: 'telemetry status' })
+  runCli('logout')
+  expect(startInvocation).not.toHaveBeenCalled()
+})
+
+test('waits for context validation and attaches the invocation to the handler', async () => {
+  let complete!: () => void
+  mocks.assertContext.mockImplementationOnce(
+    () =>
+      new Promise<void>(resolve => {
+        complete = resolve
+      })
+  )
+  const invocation = { invocationId: 'one-id' }
+  jest
+    .mocked(startInvocation)
+    .mockReturnValueOnce(invocation as ReturnType<typeof startInvocation>)
+  runCli('logout')
+  expect(startInvocation).not.toHaveBeenCalled()
+  complete()
+  await new Promise(resolve => setImmediate(resolve))
+  expect(mocks.logoutHandler).toHaveBeenCalledWith(
+    expect.objectContaining({ [cliInvocation]: invocation })
+  )
+})
+
+test('accepts a missing proxy context at the telemetry boundary', () => {
+  mocks.buildContext.mockReturnValueOnce({})
+  runCli('logout')
+  expect(startInvocation).toHaveBeenCalledWith('logout', undefined)
 })

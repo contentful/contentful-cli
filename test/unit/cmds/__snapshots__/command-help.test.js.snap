@@ -1140,3 +1140,65 @@ Options:
                                                                            [boolean] [default: true]",
 }
 `;
+
+exports[`telemetry.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "telemetry",
+  "commandDirs": Array [
+    "telemetry_cmds",
+  ],
+  "output": "contentful telemetry
+
+Manage anonymous CLI usage tracking
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]",
+}
+`;
+
+exports[`telemetry_cmds/disable.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "disable",
+  "commandDirs": Array [],
+  "output": "contentful disable
+
+Turn off anonymous CLI usage tracking
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]",
+}
+`;
+
+exports[`telemetry_cmds/enable.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "enable",
+  "commandDirs": Array [],
+  "output": "contentful enable
+
+Save your preference to share anonymous usage data
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]",
+}
+`;
+
+exports[`telemetry_cmds/status.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "status",
+  "commandDirs": Array [],
+  "output": "contentful status
+
+Show whether the CLI can send usage data
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]",
+}
+`;

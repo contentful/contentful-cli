@@ -1,13 +1,21 @@
 import { Argv } from 'yargs'
 import { logError } from './log'
+import { CliInvocation, cliInvocation } from './telemetry'
 
 export const handleAsyncError =
   (asyncFn: (params: any) => Promise<unknown>, errorHandler = logError) =>
-  (argv: Argv) =>
-    asyncFn(argv).catch((error: Error) => {
-      errorHandler(error)
-      // Since the error got catched to allow async commands in yargs
-      // and we can't throw to avoid unresolved promise rejections,
-      // we manually exit here with exit code 1
-      process.exit(1)
-    })
+  (argv: Argv & { [cliInvocation]?: CliInvocation }) => {
+    const invocation = argv?.[cliInvocation]
+    return asyncFn(argv).then(
+      async value => {
+        if (invocation) await invocation.flush()
+        return value
+      },
+      async (error: Error) => {
+        errorHandler(error)
+        if (invocation) await invocation.flush()
+        // yargs 13 does not await rejected command promises.
+        process.exit(1)
+      }
+    )
+  }

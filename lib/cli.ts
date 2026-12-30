@@ -1,13 +1,26 @@
-import yargs from 'yargs'
+import yargs, { Arguments } from 'yargs'
 import { log, error } from './utils/log'
 import { copyright } from './utils/copyright'
 import { buildContext, getCommand, assertContext } from './utils/middlewares'
+import { telemetryCommands } from './config'
+import { cliInvocation, startInvocation } from './utils/telemetry'
 const { version } = require('../package.json')
+
+function attachInvocation({
+  cmd,
+  context
+}: Arguments & {
+  cmd?: string
+  context?: { proxy?: unknown }
+}) {
+  if (!cmd || telemetryCommands.includes(cmd)) return {}
+  return { [cliInvocation]: startInvocation(cmd, context?.proxy) }
+}
 
 yargs
   .usage('\nUsage: contentful <cmd> [args]')
   .commandDir('cmds')
-  .middleware([getCommand, buildContext, assertContext])
+  .middleware([getCommand, buildContext, assertContext, attachInvocation])
   .scriptName('')
   .demandCommand(4, 'Please specify a command.')
   .help('h')

@@ -10,6 +10,9 @@ jest.mock('../../../lib/utils/user-agent', () => ({
 
 // yargs commandDir requires every command module on each run, so these
 // must only be loaded inside handlers
+jest.mock('@segment/analytics-node', () => {
+  throw new Error('Segment loaded at startup')
+})
 jest.mock('inquirer', () => {
   throw new Error('inquirer loaded at startup')
 })
