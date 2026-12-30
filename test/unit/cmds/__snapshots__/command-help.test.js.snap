@@ -142,6 +142,29 @@ Copyright YYYY Contentful",
 }
 `;
 
+exports[`experience.ts help 1`] = `
+Object {
+  "aliases": undefined,
+  "command": "experience",
+  "commandDirs": Array [],
+  "output": "
+
+Commands:
+  contentful experience list             List all experiences
+  contentful experience create           Create a new experience
+  contentful experience get <id>         Get an experience by ID
+  contentful experience update <id>      Upsert an experience by ID
+  contentful experience delete <id>      Delete an experience by ID
+  contentful experience publish <id>     Publish an experience
+  contentful experience unpublish <id>   Unpublish an experience
+  contentful experience references <id>  Get referenced entities for an experience
+
+Options:
+  --help     Show help                                                                     [boolean]
+  --version  Show version number                                                           [boolean]",
+}
+`;
+
 exports[`extension.js help 1`] = `
 Object {
   "aliases": undefined,

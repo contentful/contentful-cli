@@ -1,0 +1,14 @@
+[
+  {
+    "name": "experience-management",
+    "source": "https://contentful.docs.buildwithfern.com/developers/docs/openapi/experience-management-api.json",
+    "sha256": "103d8eabc2937df65698901134890376630a878da2e929e0275176c8bda6851d",
+    "bytes": 12133786,
+    "slimBytes": 274436,
+    "operations": 94,
+    "oversizeSchemas": 70,
+    "cyclesCut": 1223,
+    "fetchedAt": "2026-12-15",
+    "slimSha256": "ca56b299de1d0d02b9db9e3f19382d0470eae2a6e42efa51997bc0145e4a39af"
+  }
+]
