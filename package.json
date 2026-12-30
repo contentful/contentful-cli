@@ -129,6 +129,7 @@
     "output",
     "lib",
     "docs",
+    "!docs/**/*.png",
     "version.js",
     "README.md"
   ],
