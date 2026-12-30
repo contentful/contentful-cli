@@ -5,6 +5,8 @@ import { getContext } from '../context'
 import { login } from './login'
 import chalk from 'chalk'
 import { prompt } from '../utils/actions'
+import { CliInvocation, cliInvocation } from '../utils/telemetry'
+import { createInitTelemetry } from './init/telemetry'
 
 export const command = 'init'
 
@@ -16,7 +18,7 @@ export const builder = (yargs: Argv) => {
     .epilog('Your Contentful Guide: https://contentful.com/developers')
 }
 
-export const init = async () => {
+async function runInit(telemetry: ReturnType<typeof createInitTelemetry>) {
   const { default: greetings } = await import('./init/greetings')
   const { default: success } = await import('./init/success')
   const { getPreviewApiKey } = await import('./init/apikey')
@@ -27,16 +29,19 @@ export const init = async () => {
   const context = await getContext()
 
   if (!context.managementToken) {
+    telemetry.progress('sign_in', 'started')
     context.managementToken = await login({ context })
+    if (!context.managementToken) {
+      log(chalk.red("We couldn't find your access token, please login again!"))
+      telemetry.interrupt()
+      return
+    }
+    telemetry.progress('sign_in', 'completed')
   }
 
-  if (!context.managementToken)
-    return log(
-      chalk.red("We couldn't find your access token, please login again!")
-    )
+  const space = await getSpace(context, telemetry.progress)
 
-  const space = await getSpace(context)
-
+  telemetry.progress('standard_setup', 'started')
   const environmentId =
     (await space.getEnvironments()).items[0].sys.id || 'master'
   const apiKey = await getPreviewApiKey(space, environmentId)
@@ -71,6 +76,16 @@ export const init = async () => {
     connectionType,
     spaceId: space.sys.id,
     environmentId
+  })
+  telemetry.progress('standard_setup', 'completed')
+  telemetry.complete()
+}
+
+export function init(argv?: { [cliInvocation]?: CliInvocation }) {
+  const telemetry = createInitTelemetry(argv?.[cliInvocation])
+  return runInit(telemetry).catch(error => {
+    telemetry.fail(error)
+    throw error
   })
 }
 
